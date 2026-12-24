@@ -1,0 +1,25 @@
+# Dependencies & virtual environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Build outputs
+frontend/dist/
+dist/
+build/
+
+# Environment & local databases
+.env
+backend/.env
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db
