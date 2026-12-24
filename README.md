@@ -1,5 +1,9 @@
 # FleetFlow milestone implementation
 
+## Milestone 4
+
+The full Docker stack is defined in [compose.yaml](compose.yaml). See the [deployment guide](docs/DEPLOYMENT.md), [final project report](docs/MILESTONE4.md) and [demonstration guide](docs/DEMO.md). Run backend tests from `backend` with `python -m unittest discover -s tests -v` and build the frontend with `npm run build`.
+
 FleetFlow implementation for the Infosys Springboard Python internship.
 
 ## Current step

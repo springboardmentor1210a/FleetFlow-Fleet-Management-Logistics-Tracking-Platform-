@@ -19,4 +19,9 @@
 Thumbs.db
 
 backend/celerybeat-schedule*
+.codex-m4-build/
+.codex-m2-build/wheels/
+
+
+celerybeat-schedule*
 

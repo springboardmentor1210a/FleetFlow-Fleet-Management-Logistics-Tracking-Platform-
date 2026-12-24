@@ -6,7 +6,7 @@ import Maintenance from './Maintenance.jsx';
 import Analytics from './Analytics.jsx';
 import OperationsDashboard from './OperationsDashboard.jsx';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
+const API_URL = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000';
 const NAV_ITEMS = [
   ['dashboard', 'Dashboard', '▦'], ['vehicles', 'Fleet Management', '▣'],
   ['drivers', 'Drivers', '♙'], ['shipments', 'Trips & Shipments', '⇄'],
@@ -230,7 +230,7 @@ export default function App() {
               <span className="nav-icon" aria-hidden="true">{icon}</span> <span className="nav-text">{page === 'dashboard' && currentUser?.role === 'driver' ? 'Driver Dashboard' : label}</span>
             </button>)}
         </nav>
-        <div className="sidebar-foot">Milestone 3 · Operations</div>
+          <div className="sidebar-foot">Milestone 4 · Operations</div>
       </aside>
 
       <main className="main-content" id={activePage}>

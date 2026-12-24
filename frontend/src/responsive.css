@@ -1,0 +1,43 @@
+/* Keep navigation and operational tables usable on narrow displays. */
+.nav-item:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #287b80;
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  .app-shell { flex-direction: column; }
+  .sidebar {
+    width: 100%;
+    padding: 12px 16px 8px;
+  }
+  .sidebar .brand { padding: 0 0 10px; }
+  .sidebar .nav-label, .sidebar-foot { display: none; }
+  .sidebar nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 2px 6px;
+    scrollbar-width: thin;
+  }
+  .sidebar .nav-item {
+    width: auto;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 9px 11px;
+    white-space: nowrap;
+  }
+  .main-content { width: 100%; padding: 0 20px; }
+  .topbar { min-height: 72px; height: auto; padding: 12px 0; gap: 12px; }
+  .user-chip { flex-wrap: wrap; justify-content: flex-end; }
+}
+
+@media (max-width: 480px) {
+  .main-content { padding: 0 12px; }
+  .topbar h1 { font-size: 18px; }
+  .topbar .eyebrow { font-size: 9px; }
+  .user-chip { font-size: 11px; gap: 5px; }
+  .user-chip .avatar { display: none; }
+}

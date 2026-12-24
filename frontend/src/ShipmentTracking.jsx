@@ -267,7 +267,8 @@ export default function ShipmentTracking({ apiUrl, accessToken, userRole }) {
   useEffect(() => {
     if (!selectedId || !accessToken) return undefined;
     let active = true;
-    const socketUrl = `${apiUrl.replace(/^http/, 'ws').replace(/\/$/, '')}/ws/shipments/${selectedId}`;
+    const socketUrl = new URL(`${apiUrl.replace(/\/$/, '')}/ws/shipments/${selectedId}`, window.location.origin);
+    socketUrl.protocol = socketUrl.protocol === 'https:' ? 'wss:' : 'ws:';
     const socket = new WebSocket(socketUrl);
     setLiveState('connecting');
     socket.onopen = () => socket.send(JSON.stringify({ token: accessToken }));
