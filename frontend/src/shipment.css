@@ -1,0 +1,101 @@
+.shipment-page{min-height:560px;padding:20px}
+.shipment-form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.shipment-form-hint{align-self:center;margin:0;color:#718091;font-size:11px}
+.shipment-message,.shipment-notice{margin:14px 0}
+.shipment-notice{color:#26734f;font-size:11px}
+.shipment-layout{display:grid;grid-template-columns:minmax(250px,.72fr) minmax(0,1.55fr);gap:22px;padding-top:14px}
+.shipment-list-column{min-width:0}
+.shipment-controls{margin:0 0 13px;justify-content:space-between}
+.shipment-list{display:grid;gap:8px;max-height:600px;overflow:auto}
+.shipment-list-item{display:grid;gap:8px;width:100%;padding:13px;text-align:left;background:#fff;border:1px solid #e4e9ee;border-radius:8px;cursor:pointer;color:#42576a}
+.shipment-list-item:hover,.shipment-list-item.selected{border-color:#78aeb1;background:#f5faf9}
+.shipment-list-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.shipment-list-top strong{font-size:12px;color:#253f55}
+.shipment-list-route{font-size:11px;line-height:1.5}
+.shipment-list-meta{font-size:10px;color:#8995a0}
+.shipment-status{display:inline-block;padding:5px 8px;border-radius:20px;background:#eef4fd;color:#376da8;font-size:10px;font-weight:600;white-space:nowrap}
+.shipment-status.pending{background:#f0f2f5;color:#687582}
+.shipment-status.picked_up,.shipment-status.in_transit{background:#eef4fd;color:#376da8}
+.shipment-status.out_for_delivery{background:#eaf5fa;color:#28748a}
+.shipment-status.delivered{background:#e9f5ef;color:#28734e}
+.shipment-status.delayed{background:#fff6e4;color:#a36d12}
+.shipment-status.cancelled{background:#fff0ef;color:#a5463d}
+.shipment-status.large{font-size:11px;padding:7px 10px}
+.shipment-empty,.shipment-detail-empty,.shipment-map-empty{padding:22px 14px;border:1px dashed #d8e2e9;border-radius:8px;color:#83909b;font-size:11px;text-align:center}
+.shipment-detail-column{min-width:0;padding:16px;border:1px solid #e4e9ee;border-radius:9px;background:#fff}
+.shipment-detail-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.shipment-detail-heading .eyebrow{margin:0 0 5px;color:#80909e;font-size:9px}
+.shipment-detail-heading h3{margin:0;color:#20384d;font-size:18px}
+.shipment-detail-heading p{margin:5px 0 0;color:#718091;font-size:11px}
+.shipment-route{display:grid;grid-template-columns:1fr 25px 1fr;align-items:center;gap:9px;margin:17px 0;padding:12px;background:#f6f9fa;border-radius:7px}
+.shipment-route div{display:grid;gap:5px;min-width:0}
+.shipment-route small{color:#8a96a3;font-size:9px;font-weight:700;letter-spacing:.06em}
+.shipment-route strong{color:#354d61;font-size:11px;overflow-wrap:anywhere}
+.shipment-route>span{text-align:center;color:#287b80;font-size:20px}
+.shipment-map-heading,.shipment-history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 10px}
+.map-action-buttons{display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.shipment-map-heading h3,.shipment-history-heading h3{margin:0;color:#29445a;font-size:13px}
+.shipment-map-heading p,.shipment-history-heading p{margin:4px 0 0;color:#8995a0;font-size:10px}
+.shipment-map{width:100%;height:285px;border:0;border-radius:7px;background:#edf2f4}
+.shipment-map-empty{min-height:160px;display:grid;place-items:center;background:#f7fafb}
+.shipment-map-collapsed{display:block;width:100%;min-height:64px;border:1px dashed #d8e2e9;border-radius:7px;background:#f7fafb;color:#28747b;font:inherit;font-size:11px;cursor:pointer}
+.shipment-map-collapsed:hover{background:#eef7f6}
+.shipment-coordinates,.map-attribution{margin:6px 0;color:#82909d;font-size:9px}
+.map-attribution{text-align:right}
+.map-attribution a{color:#347a80}
+.shipment-status-form{display:grid;grid-template-columns:minmax(110px,.6fr) minmax(150px,1fr) auto;align-items:end;gap:8px;padding:12px;background:#f7fafb;border:1px solid #e7edf0;border-radius:7px}
+.shipment-status-form label{display:grid;gap:5px;color:#536575;font-size:10px;font-weight:600}
+.shipment-status-form input,.shipment-status-form select{min-width:0;padding:8px;border:1px solid #dce4ea;border-radius:6px;background:#fff;color:#31485d;font:inherit;font-size:10px}
+.shipment-terminal-note{color:#8995a0;font-size:10px}
+.shipment-timeline{position:relative;display:grid;gap:0;margin:16px 0 0;padding:0 0 0 4px;list-style:none}
+.shipment-timeline li{position:relative;display:flex;gap:11px;padding:0 0 17px}
+.shipment-timeline li:not(:last-child)::after{position:absolute;top:10px;bottom:0;left:4px;width:1px;background:#dce6e9;content:''}
+.timeline-dot{position:relative;z-index:1;flex:0 0 9px;width:9px;height:9px;margin-top:3px;border-radius:50%;background:#287b80;box-shadow:0 0 0 3px #e5f1f0}
+.shipment-timeline strong{color:#344c61;font-size:10px}
+.shipment-timeline p{margin:4px 0;color:#65788a;font-size:10px}
+.shipment-timeline small{display:block;margin-top:4px;color:#95a0aa;font-size:9px}
+@media(max-width:1050px){.shipment-layout{grid-template-columns:1fr}.shipment-list{max-height:280px}}
+@media(max-width:700px){.shipment-page{padding:14px}.shipment-form{grid-template-columns:1fr}.shipment-status-form{grid-template-columns:1fr}.shipment-map-heading{align-items:flex-start;flex-direction:column}.map-action-buttons{justify-content:flex-start}.shipment-route{grid-template-columns:1fr 20px 1fr}.shipment-route strong{font-size:10px}}
+.shipment-live-badge{display:inline-flex;align-items:center;padding:5px 8px;border-radius:20px;background:#f0f2f5;color:#687582;font-size:9px;white-space:nowrap;text-transform:capitalize}
+.shipment-live-badge.live{background:#e9f5ef;color:#28734e}
+.shipment-live-badge.connecting{background:#fff6e4;color:#9b6b16}
+.shipment-live-badge.unavailable,.shipment-live-badge.disconnected{background:#fff0ef;color:#a5463d}
+.shipment-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:10px 0;border-top:1px solid #edf0f2;border-bottom:1px solid #edf0f2}
+.danger-button{padding:8px 11px;border:1px solid #e6b8b4;border-radius:6px;background:#fff7f6;color:#a5463d;font:inherit;font-size:10px;font-weight:600;cursor:pointer}
+.danger-button:hover{background:#fff0ef}
+.danger-button:disabled,.shipment-actions button:disabled{opacity:.55;cursor:not-allowed}
+.shipment-edit-form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;margin:12px 0;padding:13px;border:1px solid #e7edf0;border-radius:8px;background:#f8fafb}
+.shipment-detail-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);gap:14px;margin-top:16px;align-items:start}
+.shipment-info-card,.shipment-history-card{min-width:0;padding:14px;border:1px solid #e7edf0;border-radius:8px;background:#fff}
+.shipment-info-card>h3,.shipment-history-card>h3{margin:0;color:#29445a;font-size:13px}
+.shipment-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+.shipment-facts div{min-width:0;padding:10px;border-radius:6px;background:#f7fafb}
+.shipment-facts dt{margin-bottom:4px;color:#8995a0;font-size:9px}
+.shipment-facts dd{margin:0;color:#354d61;font-size:10px;font-weight:600;overflow-wrap:anywhere}
+.shipment-map-heading{margin:8px 0 10px}
+.shipment-map-wrap{overflow:hidden;border:1px solid #e1e8ed;border-radius:8px;background:#f8fafb}
+.shipment-map{width:100%;height:330px;background:#edf2f4}
+.fleet-map-marker{border:0;background:transparent}
+.fleet-map-marker span{display:grid;width:29px;height:29px;place-items:center;border:2px solid #fff;border-radius:50% 50% 50% 0;background:#267b80;color:#fff;font-size:12px;font-weight:800;transform:rotate(-45deg);box-shadow:0 2px 6px #243b4b66}
+.fleet-map-marker span{line-height:1}
+.fleet-map-marker.origin span{background:#27865e}
+.fleet-map-marker.destination span{background:#3979b6}
+.fleet-map-marker.current span{background:#dc8e2f;font-size:21px}
+.shipment-map-legend{display:flex;flex-wrap:wrap;gap:14px;padding:10px 12px 2px;color:#65788a;font-size:9px}
+.shipment-map-legend span{display:inline-flex;align-items:center;gap:5px}
+.shipment-map-legend i{display:grid;width:17px;height:17px;place-items:center;border-radius:50%;background:#27865e;color:#fff;font-size:9px;font-style:normal;font-weight:700}
+.shipment-map-legend .legend-destination{background:#3979b6}
+.shipment-map-legend .legend-current{background:#dc8e2f;font-size:14px}
+.route-progress-heading{display:flex;justify-content:space-between;padding:12px 12px 6px;color:#354d61;font-size:10px}
+.route-progress-track{height:7px;margin:0 12px;border-radius:8px;background:#e7edf0;overflow:hidden}
+.route-progress-track span{display:block;height:100%;border-radius:inherit;background:#287b80;transition:width .2s ease}
+.shipment-map-message,.shipment-map-warning,.shipment-progress-note{margin:8px 12px;color:#718091;font-size:9px}
+.shipment-map-warning{color:#a36d12}
+.shipment-progress-note{line-height:1.5}
+.map-attribution{padding:0 12px 8px;text-align:right}
+.shipment-history-heading{margin:0 0 12px}
+.shipment-history-card .shipment-status-form{grid-template-columns:1fr}
+.shipment-timeline-title{margin:17px 0 8px;color:#526678;font-size:10px}
+.shipment-timeline{max-height:420px;overflow:auto}
+@media(max-width:1200px){.shipment-detail-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.shipment-detail-grid{grid-template-columns:1fr}.shipment-edit-form{grid-template-columns:1fr}.shipment-actions{display:grid;grid-template-columns:1fr 1fr}.shipment-actions .danger-button{grid-column:1/-1}.shipment-facts{grid-template-columns:1fr}.shipment-map{height:260px}}

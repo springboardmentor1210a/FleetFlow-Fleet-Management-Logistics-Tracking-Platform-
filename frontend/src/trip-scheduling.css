@@ -1,0 +1,19 @@
+.trip-scheduling-page{padding:20px}
+.trip-route-prefill{display:grid;gap:5px;margin:14px 0;padding:12px;border:1px solid #b6d8cf;border-radius:7px;background:#f3faf7;color:#315b51;font-size:11px}
+.trip-route-prefill span{color:#40576a}
+.trip-route-prefill small{color:#75858f;font-size:10px}
+.trip-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:14px;margin:20px 0 14px}
+.trip-form label{display:grid;gap:6px;color:#506172;font-size:11px;font-weight:600}
+.trip-form input,.trip-form select{min-width:0;width:100%;padding:10px;border:1px solid #dce4ea;border-radius:7px;background:#fff;color:#31485d;font:inherit;font-size:11px}
+.trip-form-hint{align-self:center;margin:0;color:#82909d;font-size:10px;line-height:1.5}
+.trip-form .primary-button{min-height:38px;white-space:nowrap}
+.trip-message,.trip-notice,.trip-hint{margin:12px 0;font-size:11px}
+.trip-notice{color:#28734e}.trip-hint{color:#7d6b42}
+.trip-list-heading{display:flex;align-items:center;justify-content:space-between;margin:25px 0 10px}
+.trip-list-heading h3{margin:0;color:#29445a;font-size:14px}
+.trip-list-heading p{margin:4px 0 0;color:#82909d;font-size:10px}
+.trip-empty{padding:22px 14px;border:1px dashed #d8e2e9;border-radius:8px;color:#83909b;font-size:11px;text-align:center}
+.trip-table td{white-space:normal;min-width:90px}
+.trip-status{display:inline-block;padding:5px 8px;border-radius:20px;background:#eef4fd;color:#376da8;font-size:10px;text-transform:capitalize;white-space:nowrap}
+@media(max-width:800px){.trip-form{grid-template-columns:1fr}.trip-form .primary-button{width:max-content}}
+@media(max-width:620px){.trip-form .primary-button{width:100%}}

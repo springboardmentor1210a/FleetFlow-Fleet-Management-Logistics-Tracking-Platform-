@@ -1,0 +1,27 @@
+.operations-home{margin-top:28px;padding:22px;background:#fff;border:1px solid #e4e9ee;border-radius:11px}
+.operations-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin:20px 0}
+.operations-metrics article{display:grid;gap:9px;padding:16px;border:1px solid #dce6eb;background:#f7fafb;border-radius:9px}
+.operations-metrics span,.operations-note{font-size:12px;color:#65788a}
+.operations-metrics strong{font-size:23px;color:#17324d;text-transform:capitalize}
+.operations-home h3{font-size:15px;color:#20384d;margin:24px 0 12px}
+.operations-links{display:flex;gap:10px;flex-wrap:wrap}
+.operations-links button{font-size:12px;cursor:pointer}
+.operations-filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.operations-filters button{border:1px solid #dce6eb;border-radius:20px;background:#fff;color:#526779;padding:8px 14px;font:inherit;font-size:12px;cursor:pointer}
+.operations-filters button.selected{background:#236b73;border-color:#236b73;color:#fff}
+.notification-grid,.assignment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;margin-top:18px}
+.notification-card,.assignment-card{border:1px solid #dce6eb;border-radius:10px;background:#f8fafb;padding:17px;min-width:0}
+.notification-tag{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:600;background:#e8f0fb;color:#345e91}
+.notification-tag.driver{background:#e4f3ee;color:#28674f}
+.notification-card h3,.assignment-card h3{margin:12px 0 7px;font-size:16px;overflow-wrap:anywhere}
+.notification-card p{font-size:13px;color:#42576a;overflow-wrap:anywhere}
+.notification-card time{font-size:11px;color:#65788a}
+.assignment-card dl{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;font-size:12px}
+.assignment-card dt{color:#65788a}
+.assignment-card dd{margin:0;color:#20384d;overflow-wrap:anywhere}
+.operations-home .secondary-button{cursor:pointer}
+.operations-home .secondary-button:disabled{opacity:.6;cursor:wait}
+.operations-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.operations-shortcuts button{padding:14px;text-align:left;font-size:13px;color:#27475e}
+.operations-shortcuts button:hover{border-color:#26747b;background:#f1f8f8}
+@media(max-width:620px){.sidebar .nav-item .nav-icon{display:inline}.sidebar .nav-item .nav-text{display:none}}
