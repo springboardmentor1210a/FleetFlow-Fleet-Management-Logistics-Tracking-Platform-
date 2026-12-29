@@ -1,0 +1,317 @@
+
+import { useState } from 'react'
+import './App.css'
+
+const initialVehicles = [
+  { id: 'VH-101', name: 'Volvo FH16', type: 'Truck', driver: 'Arjun Kumar', status: 'On Trip', fuel: 78 },
+  { id: 'VH-102', name: 'Tata Prima', type: 'Truck', driver: 'Ravi Teja', status: 'Available', fuel: 92 },
+  { id: 'VH-103', name: 'Ashok Leyland', type: 'Truck', driver: 'Suresh Babu', status: 'Maintenance', fuel: 24 },
+  { id: 'VH-104', name: 'Mahindra Bolero', type: 'Van', driver: 'Kiran Reddy', status: 'On Trip', fuel: 65 },
+  { id: 'VH-105', name: 'Eicher Pro', type: 'Truck', driver: 'Anil Kumar', status: 'Available', fuel: 81 },
+]
+
+const initialShipments = [
+  { id: 'SH-2001', from: 'Hyderabad', to: 'Vijayawada', driver: 'Arjun Kumar', status: 'In Transit' },
+  { id: 'SH-2002', from: 'Chennai', to: 'Bengaluru', driver: 'Ravi Teja', status: 'Delivered' },
+  { id: 'SH-2003', from: 'Mumbai', to: 'Hyderabad', driver: 'Kiran Reddy', status: 'In Transit' },
+  { id: 'SH-2004', from: 'Delhi', to: 'Chennai', driver: 'Suresh Babu', status: 'Pending' },
+]
+
+const drivers = [
+  { name: 'Arjun Kumar', license: 'DL-78421', phone: '98765 43210', status: 'On Trip' },
+  { name: 'Ravi Teja', license: 'DL-78422', phone: '98765 43211', status: 'Available' },
+  { name: 'Suresh Babu', license: 'DL-78423', phone: '98765 43212', status: 'Available' },
+  { name: 'Kiran Reddy', license: 'DL-78424', phone: '98765 43213', status: 'On Trip' },
+  { name: 'Anil Kumar', license: 'DL-78425', phone: '98765 43214', status: 'Available' },
+]
+
+const menu = [
+  { label: 'Overview', icon: '▦' },
+  { label: 'Vehicles', icon: '▣' },
+  { label: 'Drivers', icon: '♙' },
+  { label: 'Shipments', icon: '⇢' },
+  { label: 'Maintenance', icon: '⚙' },
+  { label: 'Fuel & Expenses', icon: '▤' },
+]
+
+function App() {
+  const [active, setActive] = useState('Overview')
+  const [vehicles, setVehicles] = useState(initialVehicles)
+  const [shipments] = useState(initialShipments)
+  const [search, setSearch] = useState('')
+  const [showForm, setShowForm] = useState(false)
+  const [vehicleName, setVehicleName] = useState('')
+  const [vehicleType, setVehicleType] = useState('Truck')
+  const [vehicleDriver, setVehicleDriver] = useState('')
+  const [vehicleStatus, setVehicleStatus] = useState('Available')
+
+  const filteredVehicles = vehicles.filter(v =>
+    `${v.id} ${v.name} ${v.driver} ${v.status}`
+      .toLowerCase().includes(search.toLowerCase())
+  )
+
+  const addVehicle = (e) => {
+    e.preventDefault()
+    const newVehicle = {
+      id: `VH-${101 + vehicles.length}`,
+      name: vehicleName,
+      type: vehicleType,
+      driver: vehicleDriver || 'Unassigned',
+      status: vehicleStatus,
+      fuel: 100,
+    }
+    setVehicles([...vehicles, newVehicle])
+    setVehicleName('')
+    setVehicleDriver('')
+    setVehicleType('Truck')
+    setVehicleStatus('Available')
+    setShowForm(false)
+  }
+
+  const available = vehicles.filter(v => v.status === 'Available').length
+  const onTrip = vehicles.filter(v => v.status === 'On Trip').length
+  const maintenance = vehicles.filter(v => v.status === 'Maintenance').length
+
+  return (
+    <div className="app-shell">
+      <aside className="sidebar">
+        <div className="brand">
+          <div className="brand-icon">F</div>
+          <div>
+            <h2>FleetFlow</h2>
+            <span>LOGISTICS MANAGEMENT</span>
+          </div>
+        </div>
+
+        <div className="menu-label">MAIN MENU</div>
+        <nav>
+          {menu.map(item => (
+            <button
+              key={item.label}
+              className={`nav-item ${active === item.label ? 'active' : ''}`}
+              onClick={() => { setActive(item.label); setSearch('') }}
+            >
+              <span className="nav-icon">{item.icon}</span>
+              {item.label}
+              {item.label === 'Vehicles' && <span className="nav-count">{vehicles.length}</span>}
+            </button>
+          ))}
+        </nav>
+
+        <div className="sidebar-bottom">
+          <div className="help-card">
+            <div className="help-icon">?</div>
+            <strong>Need some help?</strong>
+            <p>Contact our support team anytime.</p>
+            <button onClick={() => alert('Support: support@fleetflow.demo')}>Contact Support</button>
+          </div>
+          <div className="profile">
+            <div className="avatar">GS</div>
+            <div className="profile-info">
+              <strong>Fleet Admin</strong>
+              <span>Administrator</span>
+            </div>
+            <span className="profile-dots">•••</span>
+          </div>
+        </div>
+      </aside>
+
+      <main className="main-area">
+        <header className="topbar">
+          <div className="breadcrumb">FleetFlow <span>/</span> {active}</div>
+          <div className="topbar-right">
+            <span className="online-dot"></span>
+            <span className="system-status">System Operational</span>
+            <button className="notification-btn" onClick={() => alert('You are all caught up!')} title="Notifications">♧</button>
+            <div className="avatar small">GS</div>
+          </div>
+        </header>
+
+        <div className="page-content">
+          <div className="page-heading">
+            <div>
+              <p className="eyebrow">MONDAY, NOVEMBER 25, 2026</p>
+              <h1>{active === 'Overview' ? 'Dashboard Overview' : active}</h1>
+              <p className="subtitle">
+                {active === 'Overview'
+                  ? "Here's what's happening with your fleet today."
+                  : `Manage and monitor your ${active.toLowerCase()}.`}
+              </p>
+            </div>
+            <div className="heading-actions">
+              {active === 'Vehicles' && <button className="primary-btn" onClick={() => setShowForm(true)}>＋ Add Vehicle</button>}
+              <button className="date-btn" onClick={() => alert('Today: November 25, 2026')}>▣ Today ▾</button>
+            </div>
+          </div>
+
+          {active === 'Overview' && (
+            <>
+              <section className="stats-grid">
+                <StatCard title="Total Vehicles" value={vehicles.length} change="+2.5%" note="vs last month" icon="▣" color="blue" />
+                <StatCard title="Active Drivers" value={drivers.length} change="+4.8%" note="vs last month" icon="♙" color="purple" />
+                <StatCard title="Active Shipments" value={shipments.filter(s => s.status === 'In Transit').length} change="+12.3%" note="vs last month" icon="⇢" color="orange" />
+                <StatCard title="Monthly Revenue" value="₹2.4L" change="+8.2%" note="vs last month" icon="₹" color="green" />
+              </section>
+
+              <section className="middle-grid">
+                <div className="panel delivery-panel">
+                  <div className="panel-header">
+                    <div><h3>Delivery Overview</h3><p>Shipment performance this week</p></div>
+                    <button className="date-btn" onClick={() => alert('Weekly overview')}>This Week ▾</button>
+                  </div>
+                  <div className="chart">
+                    <div className="chart-y-labels"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+                    <div className="chart-graph">
+                      {[42, 65, 52, 80, 58, 90, 68].map((v, i) => (
+                        <div className="bar-group" key={i}>
+                          <div className="bar-pair">
+                            <div className="bar planned" style={{ height: `${v}%` }}></div>
+                            <div className="bar completed" style={{ height: `${Math.min(v + 12, 100)}%` }}></div>
+                          </div>
+                          <span>{['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="chart-legend"><span><i className="legend-dot planned-dot"></i> Planned</span><span><i className="legend-dot completed-dot"></i> Completed</span></div>
+                </div>
+
+                <div className="panel fleet-panel">
+                  <div className="panel-header"><div><h3>Fleet Status</h3><p>Current vehicle availability</p></div><button className="more-btn">•••</button></div>
+                  <div className="fleet-donut">
+                    <div className="donut">
+                      <div className="donut-inner"><strong>{vehicles.length}</strong><span>Total Fleet</span></div>
+                    </div>
+                  </div>
+                  <div className="fleet-status-list">
+                    <StatusLine label="Available" value={available} color="status-green" />
+                    <StatusLine label="On Trip" value={onTrip} color="status-blue" />
+                    <StatusLine label="Maintenance" value={maintenance} color="status-orange" />
+                  </div>
+                </div>
+              </section>
+
+              <section className="panel table-panel">
+                <div className="panel-header">
+                  <div><h3>Recent Vehicles</h3><p>Overview of your fleet vehicles</p></div>
+                  <button className="text-btn" onClick={() => setActive('Vehicles')}>View All Vehicles →</button>
+                </div>
+                <VehicleTable vehicles={vehicles.slice(0, 4)} />
+              </section>
+            </>
+          )}
+
+          {active === 'Vehicles' && (
+            <section className="panel table-panel">
+              <div className="panel-header vehicle-header">
+                <div><h3>All Vehicles ({vehicles.length})</h3><p>Manage your vehicles and their current status</p></div>
+                <input className="search-input" placeholder="⌕  Search vehicles..." value={search} onChange={e => setSearch(e.target.value)} />
+              </div>
+              <VehicleTable vehicles={filteredVehicles} />
+            </section>
+          )}
+
+          {active === 'Drivers' && (
+            <section className="panel table-panel">
+              <div className="panel-header"><div><h3>Driver Directory</h3><p>Driver information and availability</p></div></div>
+              <div className="table-wrap">
+                <table><thead><tr><th>DRIVER</th><th>LICENSE</th><th>PHONE</th><th>STATUS</th></tr></thead>
+                  <tbody>{drivers.map(d => <tr key={d.license}><td><div className="driver-cell"><div className="avatar table-avatar">{d.name.split(' ').map(n=>n[0]).join('')}</div><strong>{d.name}</strong></div></td><td>{d.license}</td><td>{d.phone}</td><td><StatusBadge status={d.status} /></td></tr>)}</tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {active === 'Shipments' && (
+            <section className="panel table-panel">
+              <div className="panel-header"><div><h3>Shipment Tracking</h3><p>Track all current deliveries</p></div></div>
+              <div className="table-wrap">
+                <table><thead><tr><th>SHIPMENT ID</th><th>ORIGIN</th><th>DESTINATION</th><th>DRIVER</th><th>STATUS</th></tr></thead>
+                  <tbody>{shipments.map(s => <tr key={s.id}><td><strong>{s.id}</strong></td><td>{s.from}</td><td>{s.to}</td><td>{s.driver}</td><td><StatusBadge status={s.status} /></td></tr>)}</tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {active === 'Maintenance' && (
+            <section className="panel table-panel">
+              <div className="panel-header"><div><h3>Maintenance Schedule</h3><p>Vehicles requiring service and inspection</p></div></div>
+              <div className="table-wrap"><table><thead><tr><th>VEHICLE</th><th>TYPE</th><th>DRIVER</th><th>STATUS</th><th>FUEL</th></tr></thead><tbody>{vehicles.filter(v=>v.status==='Maintenance').map(v=><tr key={v.id}><td><strong>{v.id}</strong></td><td>{v.name}</td><td>{v.driver}</td><td><StatusBadge status={v.status}/></td><td>{v.fuel}%</td></tr>)}</tbody></table></div>
+            </section>
+          )}
+
+          {active === 'Fuel & Expenses' && (
+            <section className="stats-grid">
+              <StatCard title="Fuel Used This Month" value="3,240 L" change="+6.4%" note="vs last month" icon="⛽" color="orange" />
+              <StatCard title="Fuel Expenses" value="₹1,84,500" change="+2.1%" note="vs last month" icon="₹" color="green" />
+              <StatCard title="Avg. Consumption" value="8.4 km/L" change="+1.2%" note="vs last month" icon="↗" color="blue" />
+              <StatCard title="Expense Records" value="128" change="+9" note="this month" icon="▤" color="purple" />
+              <div className="panel expense-panel"><h3>Fuel & Expense Tracking</h3><p>Expense tracking dashboard is ready for your fleet. Fuel usage and monthly costs are displayed above.</p></div>
+            </section>
+          )}
+
+          <footer className="footer">© 2026 FleetFlow Logistics Management <span>Built for smarter fleet operations.</span></footer>
+        </div>
+      </main>
+
+      {showForm && (
+        <div className="modal-backdrop" onClick={() => setShowForm(false)}>
+          <form className="vehicle-form" onClick={e => e.stopPropagation()} onSubmit={addVehicle}>
+            <div className="form-header"><h2>Add New Vehicle</h2><button type="button" onClick={() => setShowForm(false)}>✕</button></div>
+            <label>Vehicle Name<input required placeholder="e.g. Tata Prima" value={vehicleName} onChange={e => setVehicleName(e.target.value)} /></label>
+            <label>Vehicle Type<select value={vehicleType} onChange={e => setVehicleType(e.target.value)}><option>Truck</option><option>Van</option><option>Car</option><option>Trailer</option></select></label>
+            <label>Driver Name<input placeholder="Driver name (optional)" value={vehicleDriver} onChange={e => setVehicleDriver(e.target.value)} /></label>
+            <label>Status<select value={vehicleStatus} onChange={e => setVehicleStatus(e.target.value)}><option>Available</option><option>On Trip</option><option>Maintenance</option></select></label>
+            <div className="form-actions"><button type="button" className="cancel-btn" onClick={() => setShowForm(false)}>Cancel</button><button className="primary-btn" type="submit">Add Vehicle</button></div>
+          </form>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function StatCard({ title, value, change, note, icon, color }) {
+  return (
+    <div className="stat-card">
+      <div className="stat-top"><span>{title}</span><div className={`stat-icon ${color}`}>{icon}</div></div>
+      <h2>{value}</h2>
+      <div className="stat-bottom"><span className="trend">{change}</span><span>{note}</span></div>
+    </div>
+  )
+}
+
+function StatusLine({ label, value, color }) {
+  return <div className="status-line"><span><i className={`legend-dot ${color}`}></i>{label}</span><strong>{value}</strong></div>
+}
+
+function StatusBadge({ status }) {
+  const cls = status === 'Available' || status === 'Delivered'
+    ? 'badge-green'
+    : status === 'On Trip' || status === 'In Transit'
+    ? 'badge-blue'
+    : status === 'Maintenance'
+    ? 'badge-orange'
+    : 'badge-gray'
+  return <span className={`status-badge ${cls}`}>{status}</span>
+}
+
+function VehicleTable({ vehicles }) {
+  return (
+    <div className="table-wrap">
+      <table>
+        <thead><tr><th>VEHICLE</th><th>TYPE</th><th>DRIVER</th><th>STATUS</th><th>FUEL</th></tr></thead>
+        <tbody>
+          {vehicles.length ? vehicles.map(v => (
+            <tr key={v.id}>
+              <td><div className="vehicle-cell"><div className="vehicle-avatar">▣</div><div><strong>{v.name}</strong><span>{v.id}</span></div></div></td>
+              <td>{v.type}</td><td>{v.driver}</td><td><StatusBadge status={v.status}/></td>
+              <td><div className="fuel-cell"><div className="fuel-track"><div className={`fuel-fill ${v.fuel < 30 ? 'low' : ''}`} style={{width:`${v.fuel}%`}}></div></div><span>{v.fuel}%</span></div></td>
+            </tr>
+          )) : <tr><td colSpan="5" className="empty-row">No vehicles found.</td></tr>}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+export default App

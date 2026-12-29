@@ -1,0 +1,16 @@
+﻿node_modules/
+dist/
+.git/
+.vscode/
+venv/
+backend/venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+**/.env
+**/.env.*
+*.db
+*.sqlite
+*.sqlite3
+*.log
