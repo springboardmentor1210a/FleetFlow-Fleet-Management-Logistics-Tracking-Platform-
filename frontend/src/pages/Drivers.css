@@ -1,0 +1,852 @@
+/* =========================================
+   DRIVER MANAGEMENT PAGE
+========================================= */
+
+.drivers-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 28px;
+  background: #f5f7fb;
+  color: #1e293b;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.drivers-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.drivers-header h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 700;
+  color: #172554;
+}
+
+.drivers-header p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.driver-add-button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.driver-add-button:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   ALERT MESSAGES
+========================================= */
+
+.driver-alert {
+  padding: 13px 16px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.driver-alert.error {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.driver-alert.success {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.driver-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.driver-stat-card {
+  background: #ffffff;
+  padding: 23px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: 0.2s;
+}
+
+.driver-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(15, 23, 42, 0.08);
+}
+
+.driver-stat-card span {
+  display: block;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.driver-stat-card h2 {
+  margin: 13px 0 0;
+  font-size: 30px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* =========================================
+   REGISTRATION / EDIT FORM
+========================================= */
+
+.driver-form-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  margin-bottom: 28px;
+}
+
+.driver-form-card h2 {
+  margin: 0 0 22px;
+  color: #172554;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.driver-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.driver-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.driver-field label {
+  font-size: 13px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.driver-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+  color: #1e293b;
+  background: #ffffff;
+  transition: 0.2s;
+}
+
+.driver-field input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.driver-field input::placeholder {
+  color: #94a3b8;
+}
+
+.driver-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.driver-cancel-button,
+.driver-save-button {
+  border: none;
+  padding: 11px 19px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.driver-cancel-button {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.driver-cancel-button:hover {
+  background: #cbd5e1;
+}
+
+.driver-save-button {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.driver-save-button:hover {
+  background: #1d4ed8;
+}
+
+.driver-save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.driver-edit-note {
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+/* =========================================
+   REGISTERED DRIVERS TABLE CARD
+========================================= */
+
+.driver-table-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 23px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.driver-table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.driver-table-heading h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: #172554;
+}
+
+.driver-table-heading p {
+  margin: 7px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* =========================================
+   SEARCH BAR
+========================================= */
+
+.driver-search {
+  width: 260px;
+  max-width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  outline: none;
+  font-size: 13px;
+  color: #334155;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.driver-search:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.driver-search::placeholder {
+  color: #94a3b8;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.driver-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.driver-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.driver-table thead {
+  background: #f1f5f9;
+}
+
+.driver-table th {
+  padding: 15px 13px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.driver-table td {
+  padding: 15px 13px;
+  color: #475569;
+  font-size: 13px;
+  border-bottom: 1px solid #f1f5f9;
+  white-space: nowrap;
+}
+
+.driver-table tbody tr {
+  transition: background 0.2s;
+}
+
+.driver-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.driver-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.driver-table .driver-name {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+/* =========================================
+   DRIVER STATUS
+========================================= */
+
+.driver-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.driver-status.active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.driver-status.inactive {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.driver-action-cell {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.driver-edit-button,
+.driver-delete-button,
+.driver-activate-button,
+.driver-deactivate-button {
+  border: none;
+  padding: 8px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.driver-edit-button {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.driver-edit-button:hover {
+  background: #bfdbfe;
+}
+
+.driver-deactivate-button {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.driver-deactivate-button:hover {
+  background: #fde68a;
+}
+
+.driver-activate-button {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.driver-activate-button:hover {
+  background: #bbf7d0;
+}
+
+.driver-delete-button {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.driver-delete-button:hover {
+  background: #fecaca;
+}
+
+/* =========================================
+   EMPTY / LOADING MESSAGE
+========================================= */
+
+.driver-empty {
+  padding: 45px 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* =========================================
+   TABLE FOOTER
+========================================= */
+
+.driver-table-footer {
+  padding-top: 17px;
+  margin-top: 15px;
+  border-top: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+  .drivers-page {
+    padding: 20px;
+  }
+
+  .driver-stats {
+    gap: 14px;
+  }
+
+  .driver-stat-card {
+    padding: 18px;
+  }
+
+  .driver-table-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .driver-search {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .drivers-page {
+    padding: 14px;
+  }
+
+  .drivers-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .drivers-header h1 {
+    font-size: 23px;
+  }
+
+  .driver-add-button {
+    width: 100%;
+  }
+
+  .driver-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .driver-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .driver-form-card,
+  .driver-table-card {
+    padding: 16px;
+  }
+
+  .driver-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .driver-cancel-button,
+  .driver-save-button {
+    width: 100%;
+  }
+}
+/* Available driver - Set Off Duty */
+.driver-duty-button {
+  background-color: #15803d;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.driver-duty-button:hover {
+  background-color: #166534;
+}
+
+/* Off Duty driver - Set Available */
+.driver-duty-button.available {
+  background-color: #86efac;
+  color: #14532d;
+}
+
+.driver-duty-button.available:hover {
+  background-color: #4ade80;
+}
+
+/* Assigned / On Duty / Inactive */
+.driver-duty-button:disabled {
+  background-color: #e5e7eb;
+  color: #6b7280;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* =========================================
+   DRIVER DETAILS BUTTON
+========================================= */
+
+.driver-details-button {
+  background: #ede9fe;
+  color: #6d28d9;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.driver-details-button:hover {
+  background: #ddd6fe;
+}
+
+/* =========================================
+   DRIVER DETAILS PANEL
+========================================= */
+
+.driver-details-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 25px;
+  margin-top: 25px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.driver-details-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.driver-details-heading h2 {
+  margin: 0;
+  color: #172554;
+  font-size: 20px;
+}
+
+.driver-details-heading p {
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.driver-close-details {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.driver-close-details:hover {
+  background: #fecaca;
+}
+
+/* =========================================
+   DETAILS SECTIONS
+========================================= */
+
+.driver-details-section {
+  padding: 22px 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.driver-details-section h3 {
+  margin: 0 0 18px;
+  color: #1e293b;
+  font-size: 17px;
+}
+
+.driver-details-section h4 {
+  margin: 22px 0 13px;
+  color: #334155;
+  font-size: 14px;
+}
+
+/* =========================================
+   DRIVER INFORMATION GRID
+========================================= */
+
+.driver-information-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.driver-information-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.driver-information-grid span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.driver-information-grid strong {
+  color: #1e293b;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ATTENDANCE AND PERFORMANCE METRICS
+========================================= */
+
+.driver-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.driver-metric-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.driver-metric-card span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.driver-metric-card strong {
+  color: #1d4ed8;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+/* =========================================
+   ATTENDANCE RECORD TABLE
+========================================= */
+
+.driver-detail-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.driver-detail-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.driver-detail-table thead {
+  background: #f1f5f9;
+}
+
+.driver-detail-table th {
+  padding: 13px;
+  color: #475569;
+  font-size: 12px;
+  text-transform: uppercase;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.driver-detail-table td {
+  padding: 13px;
+  color: #475569;
+  font-size: 13px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.driver-detail-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.driver-no-records {
+  color: #64748b;
+  background: #f8fafc;
+  padding: 18px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.driver-performance-note {
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+/* =========================================
+   RESPONSIVE DETAILS PANEL
+========================================= */
+
+@media (max-width: 1000px) {
+  .driver-metric-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .driver-information-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .driver-details-card {
+    padding: 16px;
+  }
+
+  .driver-details-heading {
+    align-items: flex-start;
+  }
+
+  .driver-details-heading h2 {
+    font-size: 17px;
+  }
+
+  .driver-information-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .driver-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   LICENCE EXPIRY MONITORING
+========================================= */
+
+/* Licence summary cards */
+.driver-licence-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+/* Licence status badges */
+.driver-licence-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.driver-licence-status.valid {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.driver-licence-status.expiring-soon {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.driver-licence-status.expired {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.driver-licence-status.not-provided {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+/* Responsive licence summary */
+@media (max-width: 1000px) {
+  .driver-licence-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .driver-licence-summary {
+    grid-template-columns: 1fr;
+  }
+}

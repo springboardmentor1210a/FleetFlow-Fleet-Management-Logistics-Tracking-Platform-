@@ -1,0 +1,909 @@
+
+/* =========================================
+   SHIPMENT ROUTING PAGE
+========================================= */
+
+.shipment-map-section {
+  margin-top: 25px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+  color: #1e293b;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.shipment-map-section * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.shipment-map-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.shipment-map-heading h2 {
+  margin: 0 0 7px;
+  color: #0f172a;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.shipment-map-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.shipment-map-heading button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 9px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.shipment-map-heading button:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.shipment-map-heading button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   VEHICLE SUMMARY
+========================================= */
+
+.vehicle-map-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 20px;
+  padding: 15px 17px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+}
+
+.vehicle-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.vehicle-summary-item strong {
+  color: #1d4ed8;
+  font-size: 20px;
+}
+
+.vehicle-summary-item span {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.vehicle-summary-divider {
+  width: 1px;
+  height: 25px;
+  background: #cbd5e1;
+}
+
+/* =========================================
+   GENERAL FORM CONTROLS
+========================================= */
+
+.shipment-map-section label {
+  display: block;
+  margin-bottom: 8px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.shipment-map-section input[type="search"],
+.shipment-map-section select {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  font-family: inherit;
+  color: #1e293b;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shipment-map-section input[type="search"]:focus,
+.shipment-map-section select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.shipment-map-section input::placeholder {
+  color: #94a3b8;
+}
+
+.shipment-map-section select:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   VEHICLE SEARCH AND SELECTION
+========================================= */
+
+.vehicle-selector-panel {
+  margin: 18px 0 22px;
+  padding: 20px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.vehicle-selector-panel h3 {
+  margin: 0 0 17px;
+  color: #0f172a;
+  font-size: 17px;
+}
+
+.vehicle-selector-panel input {
+  margin-bottom: 17px;
+}
+
+.vehicle-selector-panel select {
+  margin-bottom: 5px;
+}
+
+.selector-help-text {
+  margin: 10px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.clear-vehicle-button {
+  margin-top: 14px;
+  padding: 9px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear-vehicle-button:hover {
+  background: #f1f5f9;
+}
+
+/* =========================================
+   ERROR AND STATUS MESSAGES
+========================================= */
+
+.map-error {
+  padding: 12px 15px;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.map-loading-message {
+  margin: 12px 0;
+  padding: 12px 15px;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.map-empty-message {
+  margin: 15px 0;
+  padding: 13px 15px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.map-selection-message {
+  margin-top: 15px;
+}
+
+/* =========================================
+   SELECTED VEHICLE DETAILS
+========================================= */
+
+.selected-vehicle-details {
+  margin: 20px 0;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #dbe3ef;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.selected-vehicle-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.1px;
+}
+
+.selected-vehicle-heading h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 20px;
+}
+
+.assignment-id-badge {
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vehicle-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.vehicle-details-grid > div {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #f8fafc;
+}
+
+.vehicle-details-grid span,
+.gps-detail span {
+  display: block;
+  margin-bottom: 6px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.vehicle-details-grid strong,
+.gps-detail strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #1e293b;
+  font-size: 14px;
+}
+
+/* =========================================
+   MAP TITLE
+========================================= */
+
+.map-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0 13px;
+}
+
+.map-title-row h3 {
+  margin: 0 0 5px;
+  color: #0f172a;
+  font-size: 18px;
+}
+
+.map-title-row p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.map-route-count {
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: #ecfdf5;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================================
+   MAP
+========================================= */
+
+.shipment-map {
+  width: 100%;
+  height: 460px;
+  border-radius: 13px;
+  border: 1px solid #cbd5e1;
+  overflow: hidden;
+  z-index: 1;
+  background: #e2e8f0;
+}
+
+.leaflet-container {
+  font-family: inherit;
+}
+
+.leaflet-popup-content {
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.leaflet-tooltip {
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  color: #1e293b;
+  font-size: 12px;
+  line-height: 1.6;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+}
+
+/* =========================================
+   MAP LEGEND
+========================================= */
+
+.vehicle-map-legend {
+  margin-top: 17px;
+  padding: 17px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+}
+
+.legend-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.legend-heading h4 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 15px;
+}
+
+.legend-heading > span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px 22px;
+}
+
+.legend-items > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.legend-dot {
+  display: inline-block;
+  flex: 0 0 11px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #cbd5e1;
+}
+
+.pickup-dot {
+  background-color: #16a34a;
+}
+
+.destination-dot {
+  background-color: #dc2626;
+}
+
+.gps-dot {
+  background-color: #f59e0b;
+}
+
+.route-legend-line {
+  display: inline-block;
+  flex: 0 0 25px;
+  width: 25px;
+  height: 4px;
+  border-radius: 4px;
+}
+
+.route-legend-dashed {
+  background: transparent !important;
+  border-width: 3px 0 0 !important;
+  border-radius: 0;
+}
+
+/* =========================================
+   ROUTE RESULTS HEADING
+========================================= */
+
+.route-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 28px;
+  margin-bottom: 17px;
+}
+
+.route-results-heading h3 {
+  margin: 0 0 6px;
+  color: #0f172a;
+  font-size: 21px;
+}
+
+.route-results-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.route-category-count {
+  padding: 9px 13px;
+  border: 1px solid #bfdbfe;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* =========================================
+   ROUTE SELECTOR
+========================================= */
+
+.route-selection-panel {
+  margin-bottom: 18px;
+  padding: 17px;
+  border: 1px solid #dbe3ef;
+  border-radius: 11px;
+  background: #f8fafc;
+}
+
+.route-selection-panel select {
+  max-width: 100%;
+}
+
+.route-selection-panel p {
+  margin: 9px 0 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* =========================================
+   ROUTE RESULT CARDS
+========================================= */
+
+.route-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.route-result-card {
+  position: relative;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #dbe3ef;
+  border-top: 4px solid var(--route-color);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.route-result-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(15, 23, 42, 0.08);
+}
+
+.route-result-selected {
+  border-color: var(--route-color);
+  border-top-width: 5px;
+  background: #fbfdff;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--route-color) 13%, transparent);
+}
+
+.route-result-unavailable {
+  border-top-color: #cbd5e1;
+  background: #f8fafc;
+  opacity: 0.8;
+}
+
+.route-result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.route-result-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.route-result-title h4 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.route-color-indicator {
+  display: inline-block;
+  flex: 0 0 11px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--route-color);
+}
+
+.selected-route-badge {
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.route-result-description {
+  min-height: 34px;
+  margin: 9px 0 15px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.route-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.route-metric {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 9px;
+  background: #f1f5f9;
+}
+
+.route-metric span,
+.fuel-score span {
+  display: block;
+  margin-bottom: 6px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.route-metric strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #0f172a;
+  font-size: 16px;
+}
+
+.fuel-score {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e9d5ff;
+  border-radius: 8px;
+  background: #faf5ff;
+}
+
+.fuel-score strong {
+  color: #7e22ce;
+  font-size: 14px;
+}
+
+.route-select-button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--route-color);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--route-color);
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.route-select-button:hover:not(:disabled) {
+  background: var(--route-color);
+  color: #ffffff;
+}
+
+.route-select-button:disabled {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+  cursor: default;
+}
+
+.route-unavailable-message {
+  margin-top: 13px;
+  padding: 11px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   GPS INFORMATION PANEL
+========================================= */
+
+.gps-information-panel {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+
+.gps-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.gps-panel-heading h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 18px;
+}
+
+.gps-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.gps-status-badge i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.gps-status-available {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.gps-status-missing {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.gps-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.gps-detail {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.gps-detail strong {
+  font-size: 13px;
+}
+
+.gps-warning {
+  margin: 13px 0 0;
+  padding: 11px 12px;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   PAGE NOTE
+========================================= */
+
+.map-note {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border-left: 4px solid #64748b;
+  border-radius: 7px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .shipment-map-section {
+    padding: 16px;
+  }
+
+  .shipment-map-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .shipment-map-heading h2 {
+    font-size: 20px;
+  }
+
+  .shipment-map {
+    height: 380px;
+  }
+
+  .route-results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vehicle-details-grid,
+  .gps-details-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .vehicle-map-legend {
+    padding: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .shipment-map-section {
+    padding: 12px;
+  }
+
+  .shipment-map {
+    height: 320px;
+  }
+
+  .vehicle-map-info {
+    gap: 12px;
+  }
+
+  .vehicle-summary-item {
+    flex-wrap: wrap;
+  }
+
+  .vehicle-summary-item strong {
+    font-size: 17px;
+  }
+
+  .vehicle-summary-item span {
+    font-size: 11px;
+  }
+
+  .vehicle-summary-divider {
+    display: none;
+  }
+
+  .selected-vehicle-details,
+  .gps-information-panel {
+    padding: 14px;
+  }
+
+  .vehicle-details-grid,
+  .gps-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vehicle-map-legend {
+    padding: 13px;
+  }
+
+  .legend-items {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .route-results-heading h3 {
+    font-size: 19px;
+  }
+
+  .route-result-card {
+    padding: 15px;
+  }
+
+  .route-metric strong {
+    font-size: 14px;
+  }
+
+  .route-category-count {
+    white-space: normal;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .shipment-map-section *,
+  .shipment-map-section *::before,
+  .shipment-map-section *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,264 @@
+/* =========================================
+   WELCOME PAGE - FULL SCREEN BACKGROUND
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.welcome-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(3, 15, 35, 0.92) 0%,
+      rgba(3, 20, 45, 0.76) 48%,
+      rgba(3, 20, 45, 0.30) 100%
+    ),
+    url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7');
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* NAVIGATION */
+
+.welcome-navbar {
+  width: 100%;
+  min-height: 85px;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.welcome-brand span {
+  font-size: 32px;
+}
+
+.welcome-brand h2 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.welcome-nav-login {
+  padding: 11px 27px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 7px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.welcome-nav-login:hover {
+  background: #ffffff;
+  color: #15345b;
+}
+
+/* MAIN CONTENT */
+
+.welcome-content {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 65px 9%;
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-text {
+  width: 100%;
+  max-width: 700px;
+}
+
+.welcome-tag {
+  display: inline-block;
+  color: #93c5fd;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.welcome-text h1 {
+  margin: 0 0 22px;
+  color: #ffffff;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.12;
+  font-weight: 800;
+}
+
+.welcome-text h1 span {
+  color: #60a5fa;
+}
+
+.welcome-text p {
+  max-width: 580px;
+  margin: 0;
+  color: #e2e8f0;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* BUTTONS */
+
+.welcome-buttons {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 34px;
+}
+
+.welcome-signup-button,
+.welcome-login-button {
+  min-width: 145px;
+  padding: 15px 24px;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.welcome-signup-button {
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.welcome-signup-button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.welcome-signup-button span {
+  margin-left: 10px;
+}
+
+.welcome-login-button {
+  border: 1px solid #ffffff;
+  background: transparent;
+  color: #ffffff;
+}
+
+.welcome-login-button:hover {
+  background: #ffffff;
+  color: #15345b;
+}
+
+.welcome-footer-text {
+  margin-top: 27px;
+  color: #dbeafe;
+  font-size: 13px;
+}
+
+.welcome-footer-text button {
+  border: none;
+  background: transparent;
+  color: #93c5fd;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.welcome-footer-text button:hover {
+  text-decoration: underline;
+}
+
+/* BOTTOM FOOTER */
+
+.welcome-bottom {
+  width: 100%;
+  padding: 19px 25px;
+  text-align: center;
+  color: #cbd5e1;
+  font-size: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .welcome-navbar {
+    min-height: 70px;
+    padding: 15px 6%;
+  }
+
+  .welcome-brand h2 {
+    font-size: 23px;
+  }
+
+  .welcome-brand span {
+    font-size: 27px;
+  }
+
+  .welcome-content {
+    padding: 55px 7%;
+  }
+
+  .welcome-text h1 {
+    font-size: 43px;
+  }
+
+  .welcome-text p {
+    font-size: 14px;
+  }
+
+  .welcome-buttons {
+    flex-wrap: wrap;
+  }
+
+  .welcome-signup-button,
+  .welcome-login-button {
+    min-width: 125px;
+  }
+}
+
+@media (max-height: 600px) and (min-width: 651px) {
+  .welcome-content {
+    padding-top: 25px;
+    padding-bottom: 25px;
+  }
+
+  .welcome-text h1 {
+    font-size: 48px;
+  }
+
+  .welcome-bottom {
+    padding: 10px;
+  }
+}
