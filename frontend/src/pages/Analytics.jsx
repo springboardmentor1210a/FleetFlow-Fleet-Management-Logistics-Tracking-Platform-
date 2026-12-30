@@ -2,7 +2,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import './Analytics.css'
 
-const API = 'http://127.0.0.1:8000'
+const API = 'https://fleetflow-fleet-management-logistics.onrender.com'
 
 function Analytics() {
   const [overview, setOverview] = useState(null)

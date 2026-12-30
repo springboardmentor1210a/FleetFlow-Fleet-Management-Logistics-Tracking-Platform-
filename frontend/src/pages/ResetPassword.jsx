@@ -39,7 +39,7 @@ function ResetPassword() {
 
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/auth/reset-password',
+        'https://fleetflow-fleet-management-logistics.onrender.com/auth/reset-password',
         {
           method: 'POST',
           headers: {

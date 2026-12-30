@@ -23,7 +23,7 @@ function AccountDetails() {
     const fetchAccount = async () => {
       try {
         const response = await fetch(
-          'http://127.0.0.1:8000/auth/me',
+          'https://fleetflow-fleet-management-logistics.onrender.com/auth/me',
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -68,7 +68,7 @@ function AccountDetails() {
 
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/auth/change-password',
+        'https://fleetflow-fleet-management-logistics.onrender.com/auth/change-password',
         {
           method: 'PATCH',
           headers: {

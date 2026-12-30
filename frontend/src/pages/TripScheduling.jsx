@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import "./TripScheduling.css";
 
-const API = "http://127.0.0.1:8000";
+const API = "https://fleetflow-fleet-management-logistics.onrender.com";
 
 const getHeaders = () => ({
   "Content-Type": "application/json",

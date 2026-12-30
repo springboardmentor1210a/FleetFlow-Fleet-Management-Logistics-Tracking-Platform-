@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import "./FuelMonitoring.css";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://fleetflow-fleet-management-logistics.onrender.com";
 
 const initialForm = {
   vehicle_id: "",
@@ -776,3 +776,4 @@ function FuelMonitoring() {
 }
 
 export default FuelMonitoring;
+ 

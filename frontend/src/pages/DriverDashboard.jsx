@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import './DriverDashboard.css'
 
-const API = 'http://127.0.0.1:8000'
+const API = 'https://fleetflow-fleet-management-logistics.onrender.com'
 
 function StatCard({ icon, title, value, description, color }) {
   return (

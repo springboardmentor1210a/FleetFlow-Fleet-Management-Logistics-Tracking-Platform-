@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './Vehicles.css'
 
-const API_URL = 'http://127.0.0.1:8000/vehicles/'
+const API_URL = 'https://fleetflow-fleet-management-logistics.onrender.com/vehicles/'
 
 const emptyForm = {
   registration_number: '',

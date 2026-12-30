@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import ShipmentMap from '../components/ShipmentMap'
 import './Shipments.css'
 
-const API_URL = 'http://127.0.0.1:8000'
+const API_URL = 'https://fleetflow-fleet-management-logistics.onrender.com'
 const GPS_REFRESH_INTERVAL = 10000
 const GPS_MAX_AGE = 5 * 60 * 1000
 

@@ -14,7 +14,7 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import './RealTimeTracking.css'
 
-const API = 'http://127.0.0.1:8000'
+const API = 'https://fleetflow-fleet-management-logistics.onrender.com'
 
 // =========================================
 // ROLE AND STATUS HELPERS
@@ -557,7 +557,7 @@ function RealTimeTracking() {
     }
 
     const socket = new WebSocket(
-      `ws://127.0.0.1:8000/ws/tracking/${selectedAssignment}?token=${encodeURIComponent(token)}`
+      `wss://fleetflow-fleet-management-logistics.onrender.com/ws/tracking/${selectedAssignment}?token=${encodeURIComponent(token)}`
     )
 
     socketRef.current = socket

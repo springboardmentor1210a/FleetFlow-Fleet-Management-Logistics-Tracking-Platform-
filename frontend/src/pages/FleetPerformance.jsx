@@ -1,7 +1,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-const API = 'http://127.0.0.1:8000'
+const API = 'https://fleetflow-fleet-management-logistics.onrender.com'
 
 function FleetPerformance() {
   const [vehicleData, setVehicleData] = useState([])

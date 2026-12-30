@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import './UserManagement.css'
 
-const API_URL = 'http://127.0.0.1:8000'
+const API_URL = 'https://fleetflow-fleet-management-logistics.onrender.com'
 
 const ROLES = [
   'Driver',

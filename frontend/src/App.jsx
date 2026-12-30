@@ -47,7 +47,7 @@ function Dashboard() {
 
       const token = localStorage.getItem('access_token')
 
-      const response = await fetch('http://127.0.0.1:8000/vehicles/', {
+      const response = await fetch('https://fleetflow-fleet-management-logistics.onrender.com/vehicles/', {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -282,7 +282,7 @@ function App() {
 
     const fetchUser = async () => {
       try {
-        const response = await fetch('http://127.0.0.1:8000/auth/me', {
+        const response = await fetch('https://fleetflow-fleet-management-logistics.onrender.com/auth/me', {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -323,8 +323,8 @@ function App() {
       }
 
       const [notificationsResponse, countResponse] = await Promise.all([
-        fetch('http://127.0.0.1:8000/notifications/', { headers }),
-        fetch('http://127.0.0.1:8000/notifications/unread-count', { headers }),
+        fetch('https://fleetflow-fleet-management-logistics.onrender.com/notifications/', { headers }),
+        fetch('https://fleetflow-fleet-management-logistics.onrender.com/notifications/unread-count', { headers }),
       ])
 
       if (!notificationsResponse.ok || !countResponse.ok) {
@@ -361,7 +361,7 @@ function App() {
       setNotificationActionError('')
 
       const response = await fetch(
-        `http://127.0.0.1:8000/notifications/${notificationId}/read`,
+        `https://fleetflow-fleet-management-logistics.onrender.com/notifications/${notificationId}/read`,
         {
           method: 'PATCH',
           headers: {
@@ -387,7 +387,7 @@ function App() {
       setNotificationActionError('')
 
       const response = await fetch(
-        'http://127.0.0.1:8000/notifications/mark-all-read',
+        'https://fleetflow-fleet-management-logistics.onrender.com/notifications/mark-all-read',
         {
           method: 'PATCH',
           headers: {
@@ -411,7 +411,7 @@ function App() {
       setNotificationActionError('')
 
       const response = await fetch(
-        `http://127.0.0.1:8000/notifications/${notificationId}`,
+        `https://fleetflow-fleet-management-logistics.onrender.com/notifications/${notificationId}`,
         {
           method: 'DELETE',
           headers: {

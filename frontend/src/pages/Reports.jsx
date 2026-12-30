@@ -2,7 +2,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import './Reports.css'
 
-const API = 'http://127.0.0.1:8000'
+const API = 'https://fleetflow-fleet-management-logistics.onrender.com'
 
 function Reports() {
   const [report, setReport] = useState(null)

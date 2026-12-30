@@ -13,7 +13,7 @@ import {
 import 'leaflet/dist/leaflet.css'
 import './ShipmentMap.css'
 
-const API_URL = 'http://127.0.0.1:8000'
+const API_URL = 'https://fleetflow-fleet-management-logistics.onrender.com'
 const GPS_REFRESH_INTERVAL = 10000
 
 const ROUTE_OPTIONS = [
