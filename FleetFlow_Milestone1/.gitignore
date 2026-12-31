@@ -25,3 +25,5 @@ fleetflow.db*
 **/__pycache__/
 *.py[cod]
 .DS_Store
+
+.vite/

@@ -1,6 +1,14 @@
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
+    @field_validator("database_url")
+    @classmethod
+    def use_psycopg(cls, url: str) -> str:
+        if url.startswith(("postgres://", "postgresql://")):
+            return "postgresql+psycopg://" + url.split("://", 1)[1]
+        return url
+
     database_url: str = "postgresql+psycopg://fleetflow:fleetflow@localhost:5432/fleetflow"
     secret_key: str = "development-only-change-this-secret-key-before-deployment"
     access_token_expire_minutes: int = 60

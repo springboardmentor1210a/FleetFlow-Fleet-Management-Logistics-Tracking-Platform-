@@ -1,13 +1,15 @@
 from alembic import op
 import sqlalchemy as sa
+from sqlalchemy.dialects.postgresql import ENUM
 
 revision = "0001_initial"
 down_revision = None
 branch_labels = None
 depends_on = None
 
-user_role = sa.Enum("administrator", "fleet_manager", "driver", "dispatcher", name="user_role")
-vehicle_status = sa.Enum("active", "in_transit", "maintenance", "idle", name="vehicle_status")
+# Explicit checkfirst calls own type creation, including when a type already exists.
+user_role = ENUM("administrator", "fleet_manager", "driver", "dispatcher", name="user_role", create_type=False)
+vehicle_status = ENUM("active", "in_transit", "maintenance", "idle", name="vehicle_status", create_type=False)
 
 def upgrade():
     bind = op.get_bind()

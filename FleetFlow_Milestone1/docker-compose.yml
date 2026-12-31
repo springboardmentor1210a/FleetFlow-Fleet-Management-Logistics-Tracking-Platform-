@@ -31,6 +31,7 @@ services:
     env_file:
       - .env
     environment:
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
       DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://fleetflow:change_this_database_password@db:5432/fleetflow}
       GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
       CELERY_BROKER_URL: ${CELERY_BROKER_URL:-redis://redis:6379/0}
