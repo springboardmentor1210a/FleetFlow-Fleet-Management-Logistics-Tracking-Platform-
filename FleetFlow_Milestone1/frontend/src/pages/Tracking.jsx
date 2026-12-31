@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Clock3, LocateFixed, MapPinned, Radio, RadioTower, Route, Truck } from 'lucide-react'
-import api from '../api'
+import api, { trackingSocketUrl } from '../api'
 import LiveShipmentMap from '../components/LiveShipmentMap'
 import Topbar from '../components/Topbar'
 import { useAuth } from '../context/AuthContext'
@@ -83,8 +83,7 @@ export default function Tracking() {
         return
       }
       setConnectionState('connecting')
-      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-      socket = new WebSocket(`${protocol}//${window.location.host}/api/ws/tracking`)
+      socket = new WebSocket(trackingSocketUrl)
       socket.onopen = () => socket.send(JSON.stringify({ type: 'authenticate', token }))
       socket.onmessage = event => {
         let message

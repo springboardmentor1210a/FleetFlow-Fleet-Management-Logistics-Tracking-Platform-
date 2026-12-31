@@ -12,7 +12,12 @@ export function AuthProvider({ children }) {
     if (!token) { setLoading(false); return }
     api.get('/auth/me')
       .then(({ data }) => setUser(data))
-      .catch(() => { localStorage.removeItem('fleetflow_token'); sessionStorage.removeItem('fleetflow_token') })
+      .catch(error => {
+        if (error.response?.status !== 401) return
+        for (const storage of [localStorage, sessionStorage]) {
+          if (storage.getItem('fleetflow_token') === token) storage.removeItem('fleetflow_token')
+        }
+      })
       .finally(() => setLoading(false))
   }, [])
 

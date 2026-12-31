@@ -28,7 +28,13 @@ export default function Login() {
       const signedInUser = await login(username.trim(), password, remember, portal?.role)
       navigate(roleHome[signedInUser.role] || '/dashboard')
     }
-    catch (err) { setError(err.response?.data?.detail || 'Unable to sign in. Check your credentials and try again.') }
+    catch (err) {
+      const detail = err.response?.data?.detail
+      if (err.response?.status === 404) setError('Sign-in endpoint not found. Check the API URL.')
+      else if (typeof detail === 'string') setError(detail)
+      else if (err.response?.status === 422) setError('Check your username and password format.')
+      else setError('The sign-in service is unavailable. Please try again.')
+    }
     finally { setBusy(false) }
   }
 
