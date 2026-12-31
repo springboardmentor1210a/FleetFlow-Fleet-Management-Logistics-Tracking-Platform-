@@ -1,0 +1,27 @@
+.env
+.env.*
+*.env
+*.env.*
+
+# Local credentials and private keys
+credentials.json
+secrets.json
+secrets.yaml
+secrets.yml
+api_keys.*
+api-keys.*
+db_password.*
+database_password.*
+*.pem
+*.key
+
+# Local database and logs
+fleetflow.db*
+*.log
+**/.venv/
+**/venv/
+**/node_modules/
+**/dist/
+**/__pycache__/
+*.py[cod]
+.DS_Store

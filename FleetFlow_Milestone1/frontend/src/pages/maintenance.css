@@ -1,0 +1,49 @@
+.maintenance-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 0 18px}
+.maintenance-summary-card{display:flex;flex-direction:column;gap:7px;padding:15px 18px;border-radius:15px}
+.maintenance-summary-card span{color:#a9c2e4;font-size:11px}
+.maintenance-summary-card strong{font-size:24px}
+.maintenance-alerts{padding:18px 20px;margin-bottom:18px}
+.maintenance-alerts h2{display:flex;align-items:center;gap:8px;margin:0;font-size:16px}
+.maintenance-alerts .section-title-row{margin-bottom:13px}
+.maintenance-alert-count{color:#b7d5ff;font-size:11px}
+.maintenance-alert-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.maintenance-alert-list li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(105,174,255,.25);border-radius:10px;background:rgba(38,105,194,.12);color:#89cbff}
+.maintenance-alert-list li.overdue{border-color:rgba(255,157,117,.4);background:rgba(174,65,41,.14);color:#ffb08f}
+.maintenance-alert-list li div{display:flex;flex-direction:column;gap:3px}
+.maintenance-alert-list li strong{font-size:11px}
+.maintenance-alert-list li span,.maintenance-alert-empty{color:#b3c9e6;font-size:10px}
+.maintenance-alert-empty{margin:0}
+.maintenance-report-grid{margin-top:18px}
+.maintenance-report{margin-bottom:18px}
+.maintenance-report-subtext{display:block;color:#a9c2e4;font-size:10px;margin-top:4px}
+.maintenance-board{padding:20px}
+.maintenance-toolbar{display:flex;gap:8px}
+.maintenance-form-card{padding:16px;margin:0 0 18px;border:1px solid rgba(109,171,255,.34);border-radius:14px;background:rgba(3,22,57,.34)}
+.maintenance-form-card h3{margin:0 0 13px;font-size:15px}
+.maintenance-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.maintenance-form-grid label{display:flex;flex-direction:column;gap:7px;color:#c8dcf8;font-size:11px}
+.maintenance-form-grid input,.maintenance-form-grid select,.maintenance-form-grid textarea{width:100%;min-height:38px;padding:8px 10px;border:1px solid rgba(126,176,255,.38);border-radius:9px;background:rgba(2,19,53,.65);color:#fff;outline:none}
+.maintenance-form-grid select option{background:#102b59}
+.maintenance-form-grid textarea{resize:vertical}
+.maintenance-custom-category{grid-column:1/-1}
+.maintenance-notes-field{grid-column:1/-1}
+.maintenance-form-actions{display:flex;justify-content:flex-end;margin-top:14px}
+.maintenance-table{min-width:820px}
+.maintenance-subtext{display:block;margin-top:5px;color:#a9c2e4;font-size:10px}
+.maintenance-notes{max-width:230px;white-space:normal}
+.maintenance-overdue{display:block;margin-top:5px;color:#ffd16b;font-size:10px;font-weight:700}
+.maintenance-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:160px}
+.maintenance-actions button{min-height:32px;padding:0 9px;font-size:10px}
+@media(max-width:760px){
+  .maintenance-summary{gap:8px}
+  .maintenance-summary-card{padding:11px}
+  .maintenance-summary-card span{font-size:9px}
+  .maintenance-summary-card strong{font-size:19px}
+  .maintenance-board{padding:13px}
+  .maintenance-alerts{padding:14px}
+  .maintenance-alerts .section-title-row{align-items:flex-start;flex-direction:column}
+  .maintenance-board .section-title-row{align-items:flex-start;flex-direction:column}
+  .maintenance-toolbar{width:100%;justify-content:flex-end}
+  .maintenance-form-grid{grid-template-columns:1fr}
+  .maintenance-notes-field{grid-column:auto}
+}

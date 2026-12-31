@@ -1,0 +1,138 @@
+.settings-main-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.settings-password-form {
+  padding: 20px;
+}
+
+.settings-password-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.settings-password-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #c8dcf8;
+  font-size: 11px;
+}
+
+.settings-password-grid input {
+  height: 42px;
+  border: 1px solid rgba(126, 176, 255, .38);
+  border-radius: 9px;
+  background: rgba(2, 19, 53, .65);
+  color: #fff;
+  padding: 0 10px;
+}
+
+@media (max-width: 760px) {
+  .settings-password-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.analytics-export-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+}
+
+.analytics-export-controls .secondary-button {
+  min-height: 38px;
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+.report-detail-card {
+  margin-bottom: 18px;
+}
+
+.report-status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.report-status-grid article {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid rgba(117, 169, 238, .18);
+  border-radius: 11px;
+  background: rgba(38, 105, 194, .1);
+}
+
+.report-status-grid article span,
+.report-utilization-summary span {
+  color: #a9c2e4;
+  font-size: 10px;
+}
+
+.report-status-grid article strong {
+  font-size: 20px;
+}
+
+.report-utilization-summary {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid rgba(43, 195, 255, .28);
+  border-radius: 11px;
+  background: rgba(0, 135, 210, .09);
+}
+
+.report-utilization-summary strong {
+  color: #73e0ff;
+  font-size: 18px;
+}
+
+.report-utilization-summary small {
+  color: #9db7d9;
+  font-size: 10px;
+}
+
+.report-fuel-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.report-fuel-summary>div {
+  padding: 10px;
+  border: 1px solid rgba(117, 169, 238, .14);
+  border-radius: 10px;
+}
+
+@media (max-width: 760px) {
+  .analytics-filter-controls {
+    flex-wrap: wrap;
+  }
+
+  .analytics-export-controls {
+    width: 100%;
+  }
+
+  .report-status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .report-utilization-summary {
+    grid-template-columns: auto auto;
+  }
+
+  .report-utilization-summary small {
+    grid-column: 1 / -1;
+  }
+}

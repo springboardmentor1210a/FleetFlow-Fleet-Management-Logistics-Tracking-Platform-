@@ -1,0 +1,20 @@
+.assignment-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 0 18px}
+.assignment-summary-card{display:flex;flex-direction:column;gap:7px;padding:15px 18px;border-radius:15px}
+.assignment-summary-card span{color:#a9c2e4;font-size:11px}
+.assignment-summary-card strong{font-size:24px}
+.assignment-board{padding:20px}
+.assignment-search{margin:0 0 12px}
+.assignment-table{min-width:800px}
+.assignment-table td:first-child{min-width:190px}
+.assignment-route{display:block;margin-top:5px;color:#a9c2e4;font-size:10px}
+.assignment-select{width:100%;min-width:150px;height:36px;padding:0 9px;border:1px solid rgba(126,176,255,.38);border-radius:8px;background:rgba(2,19,53,.65);color:#fff;font-size:11px}
+.assignment-select option{background:#102b59}
+.assignment-save{min-height:34px;padding:0 10px;font-size:10px}
+@media(max-width:760px){
+  .assignment-summary{gap:8px}
+  .assignment-summary-card{padding:11px}
+  .assignment-summary-card span{font-size:9px}
+  .assignment-summary-card strong{font-size:19px}
+  .assignment-board{padding:13px}
+  .assignment-board .section-title-row{align-items:flex-start}
+}
