@@ -1,0 +1,78 @@
+
+name: FleetFlow Background Jobs
+
+on:
+  schedule:
+    # Shipment alerts: every hour
+    - cron: "17 * * * *"
+
+    # Maintenance alerts: daily at 7:53 AM IST
+    - cron: "23 2 * * *"
+
+    # Inspection alerts: daily at 7:59 AM IST
+    - cron: "29 2 * * *"
+
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Select background task"
+        required: true
+        type: choice
+        options:
+          - all
+          - maintenance
+          - inspection
+          - shipment
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fleetflow-background-jobs
+  cancel-in-progress: false
+
+jobs:
+  run-background-tasks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run shipment alerts
+        if: |
+          (github.event_name == 'schedule' && github.event.schedule == '17 * * * *') ||
+          (github.event_name == 'workflow_dispatch' && (inputs.task == 'shipment' || inputs.task == 'all'))
+        working-directory: backend
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python run_scheduled_task.py shipment
+
+      - name: Run maintenance alerts
+        if: |
+          (github.event_name == 'schedule' && github.event.schedule == '23 2 * * *') ||
+          (github.event_name == 'workflow_dispatch' && (inputs.task == 'maintenance' || inputs.task == 'all'))
+        working-directory: backend
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python run_scheduled_task.py maintenance
+
+      - name: Run vehicle inspection alerts
+        if: |
+          (github.event_name == 'schedule' && github.event.schedule == '29 2 * * *') ||
+          (github.event_name == 'workflow_dispatch' && (inputs.task == 'inspection' || inputs.task == 'all'))
+        working-directory: backend
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python run_scheduled_task.py inspection
