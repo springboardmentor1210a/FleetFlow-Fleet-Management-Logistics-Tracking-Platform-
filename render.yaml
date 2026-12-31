@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: fleetflow-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: python render_start.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fleetflow-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: fleetflow-redis
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_MODE
+        value: "false"
+      - key: ROUTING_OFFLINE
+        value: "true"
+  - type: keyvalue
+    name: fleetflow-redis
+    region: oregon
+    plan: free
+    ipAllowList: []
+databases:
+  - name: fleetflow-db
+    region: oregon
+    plan: free
+    ipAllowList: []

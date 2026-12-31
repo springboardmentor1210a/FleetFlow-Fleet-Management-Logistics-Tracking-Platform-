@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${FF_TEST_SECRET:?required}
+    healthcheck:
+      test: [CMD, pg_isready, -U, postgres]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+  api:
+    build: ..
+    environment:
+      DATABASE_URL: postgresql://postgres:${FF_TEST_SECRET:?required}@db/postgres
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET_KEY: ${FF_TEST_SECRET:?required}
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: ${FF_TEST_SECRET:?required}
+      DEMO_MODE: "false"
+      PORT: 10000
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:10000/api/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
