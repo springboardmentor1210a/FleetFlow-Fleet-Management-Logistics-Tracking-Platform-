@@ -1,0 +1,31 @@
+.driver-name-cell{display:inline-flex;align-items:center;gap:8px;font-weight:650}
+.driver-name-cell svg{color:#55d7ff}
+.driver-toggle-button{height:32px;padding:0 10px;border:1px solid rgba(255,80,120,.35);border-radius:9px;color:#ff9daf;background:rgba(224,40,80,.1);font-size:10px}
+.driver-toggle-button.activate{border-color:rgba(20,220,135,.35);color:#58f6a7;background:rgba(0,190,105,.1)}
+.driver-page-tabs{display:flex;gap:8px;margin:0 0 14px;padding:4px;border:1px solid rgba(109,171,255,.2);border-radius:12px;background:rgba(5,24,57,.45);width:max-content}
+.driver-page-tabs button{padding:9px 14px;border:0;border-radius:9px;color:#a9c2e4;background:transparent;font-size:11px}
+.driver-page-tabs button.active{color:#dff7ff;background:rgba(41,197,255,.14);box-shadow:inset 0 0 0 1px rgba(41,197,255,.25)}
+.attendance-page-card{padding:20px}
+.attendance-title-row{align-items:flex-end}
+.attendance-title-row h2{margin:0 0 5px}
+.attendance-title-row p{margin:0;color:#9fbbe2;font-size:11px}
+.attendance-date-picker{display:flex;align-items:center;gap:8px;color:#a9c2e4;font-size:10px}
+.attendance-date-picker svg{color:#55d7ff}
+.attendance-date-picker input,.attendance-status-select,.attendance-note-input{height:34px;padding:0 9px;border:1px solid rgba(109,171,255,.28);border-radius:8px;color:#e5f1ff;background:#0b2148;font-size:10px}
+.attendance-date-picker input{color-scheme:dark}
+.attendance-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:18px 0}
+.attendance-summary article{display:flex;flex-direction:column;gap:7px;padding:11px 12px;border:1px solid rgba(109,171,255,.19);border-radius:10px;background:rgba(4,25,64,.22)}
+.attendance-summary span{color:#9fbbe2;font-size:9px}
+.attendance-summary strong{font-size:17px}
+.attendance-table{min-width:880px}
+.attendance-table th,.attendance-table td{padding:11px 10px}
+.attendance-username{display:block;margin:4px 0 0 25px;color:#91afd8;font-size:9px}
+.attendance-status-select{min-width:120px}
+.attendance-note-input{width:140px}
+.attendance-time{display:inline-flex;align-items:center;gap:6px;color:#b9d0f5;font-size:10px;white-space:nowrap}
+.attendance-time svg{color:#76cfff}
+.attendance-save-button,.attendance-checkout-button{height:31px;padding:0 9px;font-size:9px;white-space:nowrap}
+.attendance-checkout-button{border:1px solid rgba(20,220,135,.3);border-radius:8px;color:#78ecb1;background:rgba(0,190,105,.1)}
+.attendance-save-button:disabled,.attendance-checkout-button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:760px){.driver-toggle-button{padding:0 7px;font-size:9px}}
+@media(max-width:760px){.attendance-title-row{align-items:flex-start;flex-direction:column}.attendance-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.attendance-date-picker{flex-wrap:wrap}}

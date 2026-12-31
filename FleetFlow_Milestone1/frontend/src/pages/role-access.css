@@ -1,0 +1,86 @@
+.role-portal-card{width:min(650px,100%);padding:30px;border:1px solid rgba(178,207,255,.55);border-radius:26px;background:linear-gradient(140deg,rgba(124,156,214,.22),rgba(69,87,145,.2));box-shadow:0 0 28px rgba(63,149,255,.16)}
+.role-portal-card h1{margin:0 0 7px;text-align:center;font-size:30px;letter-spacing:-.7px}
+.role-portal-card h1 span{color:#12c1ff}
+.role-portal-card>.login-subtitle{margin-bottom:20px}
+.role-portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.role-portal-option{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:4px 10px;min-height:100px;padding:13px;border:1px solid rgba(141,190,255,.28);border-radius:14px;color:#eff7ff;text-decoration:none;background:rgba(5,27,69,.4);transition:border-color .15s,background .15s,transform .15s}
+.role-portal-option:hover{transform:translateY(-2px);border-color:rgba(44,196,255,.75);background:rgba(31,92,159,.28)}
+.role-portal-icon{grid-row:span 2;display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(41,197,255,.36);border-radius:11px;color:#70dcff;background:rgba(41,197,255,.1)}
+.role-portal-option strong{font-size:12px}
+.role-portal-option small{align-self:start;color:#a9c2e4;font-size:9px;line-height:1.45}
+.role-portal-note{margin-top:16px;text-align:center;color:#91afd8;font-size:9px;line-height:1.5}
+.form-success{padding:15px;border:1px solid rgba(20,220,135,.32);border-radius:12px;color:#d9ffec;background:rgba(0,190,105,.1);font-size:12px;line-height:1.55}
+.form-success p{margin:7px 0 0;color:#b8d5e5}
+.manager-section-title{margin:23px 0 11px;color:#dcecff;font-size:14px}
+.manager-table{min-width:700px}
+.manager-review-button{height:31px;padding:0 10px;font-size:9px}
+.login-back-link{display:flex;width:max-content;align-items:center;gap:5px;margin:0 auto 15px;color:#a9c2e4;text-decoration:none;font-size:10px}
+.login-back-link:hover{color:#67d8ff}
+.account-request-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:22px;padding:10px 14px;border:1px solid rgba(41,197,255,.38);border-radius:12px;color:#8be4ff;background:rgba(41,197,255,.09);font-size:12px;font-weight:700;text-align:center;text-decoration:none;transition:background .15s,border-color .15s,transform .15s}
+.account-request-link:hover{border-color:rgba(41,197,255,.72);background:rgba(41,197,255,.16);transform:translateY(-1px)}
+.account-request-link:focus-visible{outline:2px solid #8be4ff;outline-offset:3px}
+.register-form-card{max-width:570px}
+.register-submit{margin-top:20px}
+.register-form-card>.demo-hint{margin-top:17px;line-height:1.5}
+@media(max-width:760px){.register-submit{min-height:54px;height:auto;padding:12px 16px;font-size:15px}.account-request-link{margin-top:18px}}
+.driver-portal-page{display:flex;flex-direction:column;gap:15px}
+.driver-welcome-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px}
+.driver-welcome-card>div>span{color:#8edfff;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.driver-welcome-card h2{margin:6px 0;font-size:22px}
+.driver-welcome-card p{margin:0;color:#a9c2e4;font-size:11px}
+.driver-role-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid rgba(41,197,255,.3);border-radius:20px;color:#85dfff;background:rgba(41,197,255,.08);font-size:10px}
+.driver-portal-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.driver-portal-stats article{display:flex;align-items:center;gap:11px;padding:14px}
+.driver-stat-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid rgba(41,197,255,.25);border-radius:11px}
+.driver-stat-icon.cyan{color:#70dcff;background:rgba(41,197,255,.1)}
+.driver-stat-icon.orange{color:#ffd16b;background:rgba(255,166,0,.1)}
+.driver-stat-icon.green{color:#78ecb1;background:rgba(0,190,105,.1)}
+.driver-stat-icon.purple{color:#c6a5ff;background:rgba(145,86,255,.12)}
+.driver-portal-stats article>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.driver-portal-stats strong{overflow:hidden;font-size:17px;text-overflow:ellipsis;white-space:nowrap}
+.driver-portal-stats small{color:#9fbbe2;font-size:9px}
+.driver-section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.driver-section-heading h2{margin:0 0 5px;font-size:15px}
+.driver-section-heading p{margin:0;color:#9fbbe2;font-size:10px}
+.driver-section-heading>a{display:flex;align-items:center;gap:5px;color:#67d8ff;text-decoration:none;font-size:10px;white-space:nowrap}
+.driver-delivery-list{display:flex;flex-direction:column;gap:8px}
+.driver-delivery-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto minmax(90px,.5fr);align-items:center;gap:10px;padding:10px;border:1px solid rgba(109,171,255,.18);border-radius:10px;background:rgba(4,25,64,.2)}
+.driver-delivery-row>svg{color:#67d8ff}
+.driver-delivery-row>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.driver-delivery-row>div strong{font-size:10px}
+.driver-delivery-row>div span{overflow:hidden;color:#a9c2e4;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.driver-delivery-row>small{color:#91afd8;font-size:9px;text-align:right}
+.driver-empty-state{padding:18px;text-align:center;color:#a9c2e4;font-size:10px}
+.driver-portal-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.driver-action-card{display:flex;align-items:center;gap:12px;padding:15px;color:#67d8ff;text-decoration:none}
+.driver-action-card>span{display:flex;flex:1;flex-direction:column;gap:4px}
+.driver-action-card strong{color:#eff7ff;font-size:11px}
+.driver-action-card small{color:#9fbbe2;font-size:9px}
+.driver-attendance-card{padding:20px}
+.driver-attendance-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:15px;border-bottom:1px solid rgba(109,171,255,.16)}
+.driver-attendance-heading>div{display:flex;align-items:center;gap:11px}
+.driver-attendance-heading h2{margin:0 0 4px;font-size:16px}
+.driver-attendance-heading p{margin:0;color:#9fbbe2;font-size:10px}
+.driver-attendance-icon{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(41,197,255,.3);border-radius:12px;color:#67dcff;background:rgba(41,197,255,.1)}
+.driver-attendance-heading>label{display:flex;align-items:center;gap:7px;color:#a9c2e4;font-size:10px}
+.driver-attendance-heading>label svg{color:#55d7ff}
+.driver-attendance-heading input,.driver-checkin-controls select{height:34px;padding:0 9px;border:1px solid rgba(109,171,255,.28);border-radius:8px;color:#e5f1ff;background:#0b2148;font-size:10px;color-scheme:dark}
+.driver-attendance-status-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0}
+.driver-attendance-status-row>span{color:#a9c2e4;font-size:11px}
+.driver-attendance-badge{padding:7px 10px;border:1px solid rgba(109,171,255,.24);border-radius:20px;color:#b9d0f5;font-size:10px}
+.driver-attendance-badge.present{border-color:rgba(20,220,135,.3);color:#78ecb1}
+.driver-attendance-badge.late{border-color:rgba(255,176,39,.32);color:#ffd16b}
+.driver-attendance-badge.absent,.driver-attendance-badge.on-leave{border-color:rgba(255,80,120,.32);color:#ff9daf}
+.driver-attendance-times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.driver-attendance-times article{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid rgba(109,171,255,.18);border-radius:10px;background:rgba(4,25,64,.2)}
+.driver-attendance-times article span{display:inline-flex;align-items:center;gap:7px;color:#9fbbe2;font-size:10px}
+.driver-attendance-times article svg{color:#70dcff}
+.driver-attendance-times article strong{font-size:13px}
+.driver-checkin-controls{display:flex;align-items:flex-end;gap:10px;margin-top:16px}
+.driver-checkin-controls label{display:flex;flex-direction:column;gap:6px;color:#a9c2e4;font-size:10px}
+.driver-checkin-controls .primary-button,.driver-checkout-button{display:inline-flex;align-items:center;gap:7px;min-height:36px}
+.driver-attendance-complete,.driver-attendance-readonly,.driver-attendance-note{margin:14px 0 0;color:#9fbbe2;font-size:10px;line-height:1.5}
+.driver-attendance-complete{color:#78ecb1}
+.driver-attendance-note strong{color:#d8eaff}
+@media(max-width:900px){.driver-portal-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.role-portal-card{padding:22px 16px}.role-portal-grid{grid-template-columns:1fr}.role-portal-option{min-height:78px}.role-portal-card h1{font-size:25px}.driver-welcome-card{align-items:flex-start;flex-direction:column}.driver-portal-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.driver-delivery-row{grid-template-columns:20px minmax(0,1fr) auto}.driver-delivery-row>small{grid-column:2/-1;text-align:left}.driver-portal-actions{grid-template-columns:1fr}.driver-attendance-heading{align-items:flex-start;flex-direction:column}.driver-attendance-heading>label{flex-wrap:wrap}.driver-attendance-times{grid-template-columns:1fr}}

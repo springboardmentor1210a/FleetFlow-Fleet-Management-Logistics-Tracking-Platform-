@@ -1,0 +1,143 @@
+.delivery-monitor-card{margin:0 0 20px}
+.delivery-monitor-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+.delivery-monitor-heading h2{display:flex;align-items:center;gap:9px;margin:0 0 5px;font-size:17px}
+.delivery-monitor-heading h2 svg{color:#25baff}
+.delivery-monitor-heading p{margin:0;color:#9fbbe2;font-size:11px}
+.delivery-monitor-links{display:flex;align-items:center;gap:14px;flex:none}
+.delivery-monitor-links a{display:inline-flex;align-items:center;gap:6px;color:#67d8ff;font-size:11px;text-decoration:none}
+.delivery-monitor-links a:hover{text-decoration:underline}
+.delivery-status-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:9px;margin-bottom:13px}
+.delivery-status-count{display:flex;flex-direction:column;gap:7px;min-width:0;padding:11px 12px;border:1px solid rgba(148,169,201,.24);border-radius:11px;background:rgba(4,25,64,.28)}
+.delivery-status-count span{overflow:hidden;color:#a9c2e4;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.delivery-status-count strong{font-size:19px}
+.delivery-status-count.status-assigned,.delivery-status-count.status-picked-up,.delivery-status-count.status-in-transit{border-color:rgba(54,165,255,.3)}
+.delivery-status-count.status-delayed{border-color:rgba(255,176,39,.4)}
+.delivery-status-count.status-delivered{border-color:rgba(20,220,135,.3)}
+.delivery-status-count.status-cancelled{border-color:rgba(255,80,120,.28)}
+.delivery-alert-summary{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}
+.delivery-alert{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid rgba(148,169,201,.25);border-radius:20px;background:rgba(255,255,255,.04);color:#cbdcf5;font-size:10px}
+.delivery-alert strong{color:#fff}
+.delivery-alert.overdue{color:#ffb1c0;border-color:rgba(255,80,120,.32);background:rgba(224,40,80,.1)}
+.delivery-alert.warning{color:#ffd16b;border-color:rgba(255,176,39,.32);background:rgba(255,166,0,.08)}
+.delivery-alert.success{color:#79e6b2;border-color:rgba(20,220,135,.28);background:rgba(0,190,105,.08)}
+.delivery-monitor-list{display:flex;flex-direction:column;gap:8px}
+.delivery-monitor-row{display:grid;grid-template-columns:minmax(180px,1.5fr) minmax(90px,.7fr) minmax(160px,1fr) minmax(115px,.7fr) auto;align-items:center;gap:12px;padding:11px 12px;border:1px solid rgba(109,171,255,.2);border-radius:12px;background:rgba(4,25,64,.2)}
+.delivery-monitor-row>.shipment-status{display:inline-flex;align-items:center;white-space:nowrap;border:1px solid rgba(148,169,201,.3);border-radius:20px;padding:6px 9px;color:#d0dcf0;background:rgba(148,169,201,.12);font-size:10px;font-weight:700}
+.delivery-monitor-row>.shipment-status.status-assigned,.delivery-monitor-row>.shipment-status.status-picked-up,.delivery-monitor-row>.shipment-status.status-in-transit{color:#61caff;background:rgba(0,128,255,.15);border-color:rgba(54,165,255,.36)}
+.delivery-monitor-row>.shipment-status.status-delivered{color:#58f6a7;background:rgba(0,190,105,.15);border-color:rgba(20,220,135,.35)}
+.delivery-monitor-row>.shipment-status.status-delayed{color:#ffd16b;background:rgba(255,166,0,.15);border-color:rgba(255,176,39,.4)}
+.delivery-monitor-row>.shipment-status.status-cancelled{color:#ff9daf;background:rgba(224,40,80,.12);border-color:rgba(255,80,120,.32)}
+.delivery-monitor-route,.delivery-monitor-eta,.delivery-monitor-location{display:flex;flex-direction:column;gap:4px;min-width:0}
+.delivery-monitor-route strong{font-size:11px}
+.delivery-monitor-route span,.delivery-monitor-eta span,.delivery-monitor-location span{overflow:hidden;color:#c5d9f6;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.delivery-monitor-route i{padding:0 4px;color:#35c9ff;font-style:normal}
+.delivery-monitor-route small{color:#8eadd8;font-size:9px}
+.delivery-monitor-eta b,.delivery-monitor-location b{color:#88a9d8;font-size:9px;font-weight:600}
+.delivery-eta-state{font-size:10px;font-weight:700}
+.delivery-eta-state.overdue{color:#ff8fa8}
+.delivery-eta-state.warning{color:#ffd16b}
+.delivery-eta-state.success{color:#62e9a7}
+.delivery-eta-state.neutral{color:#a9c2e4}
+.delivery-monitor-empty{padding:16px;text-align:center;color:#a9c2e4;font-size:11px}
+.fleet-performance-card{margin:0 0 20px;padding:20px}
+.fleet-performance-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:15px}
+.fleet-performance-heading h2{display:flex;align-items:center;gap:9px;margin:0 0 5px;font-size:17px}
+.fleet-performance-heading h2 svg{color:#25baff}
+.fleet-performance-heading p{margin:0;color:#9fbbe2;font-size:11px}
+.fleet-performance-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.fleet-performance-metrics article{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid rgba(109,171,255,.24);border-radius:12px;background:rgba(4,25,64,.22)}
+.fleet-performance-metrics span{color:#a9c2e4;font-size:10px}
+.fleet-performance-metrics strong{font-size:21px}
+.fleet-performance-metrics small{color:#8eadd8;font-size:9px}
+.fleet-performance-table-wrap{border:1px solid rgba(109,171,255,.22);border-radius:12px;overflow:hidden}
+.fleet-performance-table-heading{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;background:rgba(78,119,180,.16);font-size:11px}
+.fleet-performance-table-heading span{color:#9fbbe2;font-size:9px}
+.fleet-performance-table-row{display:grid;grid-template-columns:minmax(145px,1.4fr) minmax(100px,.9fr) 70px 85px minmax(110px,1fr) 50px;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid rgba(109,171,255,.12);font-size:10px}
+.fleet-performance-table-head{border-top:0;color:#9fbbe2;font-size:9px}
+.fleet-performance-table-row>span:first-child,.fleet-performance-table-row>span:nth-child(2){display:flex;flex-direction:column;gap:3px}
+.fleet-performance-table-row>span:nth-child(2){flex-direction:row;align-items:center}
+.fleet-performance-table-row small{color:#91afd8;font-size:9px}
+.fleet-status-dot{width:7px;height:7px;border-radius:50%;background:#a8bbd8;box-shadow:0 0 7px currentColor}
+.fleet-status-active{background:#22e68e}.fleet-status-in-transit{background:#26b8ff}.fleet-status-maintenance{background:#ffb52e}.fleet-status-idle{background:#a8bbd8}
+.fleet-completion-bar{display:grid;grid-template-columns:minmax(50px,1fr) 32px;align-items:center;gap:7px}
+.fleet-completion-bar i{height:6px;border-radius:20px;background:linear-gradient(90deg,#08c5ff var(--completion),rgba(136,175,225,.14) var(--completion))}
+.fleet-completion-bar small{color:#d5e5fb!important;text-align:right}
+.fleet-performance-empty{padding:18px;text-align:center;color:#a9c2e4;font-size:10px}
+.fuel-monitoring-card{margin:0 0 20px;padding:20px}
+.fuel-monitoring-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}
+.fuel-monitoring-heading h2{display:flex;align-items:center;gap:9px;margin:0 0 5px;font-size:17px}
+.fuel-monitoring-heading h2 svg{color:#25baff}
+.fuel-monitoring-heading p{margin:0;color:#9fbbe2;font-size:11px}
+.fuel-monitoring-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px;padding:14px;border:1px solid rgba(109,171,255,.24);border-radius:12px;background:rgba(4,25,64,.22)}
+.fuel-monitoring-form label{display:flex;flex-direction:column;gap:5px;color:#b9cdea;font-size:10px}
+.fuel-monitoring-form input,.fuel-monitoring-form select{height:38px;border:1px solid rgba(126,176,255,.38);border-radius:9px;background:#092656;color:#fff;padding:0 9px}
+.fuel-monitoring-form select option{background:#102b59}
+.fuel-form-error{grid-column:1/-1;margin:0}
+.fuel-monitoring-form .primary-button{justify-self:end}
+.fuel-monitoring-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.fuel-monitoring-metrics article{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid rgba(109,171,255,.24);border-radius:12px;background:rgba(4,25,64,.22)}
+.fuel-monitoring-metrics span{color:#a9c2e4;font-size:10px}
+.fuel-monitoring-metrics strong{font-size:19px}
+.fuel-monitoring-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.fuel-monitoring-grid>article{padding:12px;border:1px solid rgba(109,171,255,.18);border-radius:12px}
+.fuel-monitoring-grid>article>strong{font-size:11px}
+.fuel-type-list,.fuel-vehicle-list{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.fuel-type-list>div{display:grid;grid-template-columns:65px minmax(70px,1fr) 60px;align-items:center;gap:8px;font-size:10px}
+.fuel-type-list>div div{height:7px;border-radius:20px;background:rgba(136,175,225,.14);overflow:hidden}
+.fuel-type-list>div i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#08c5ff,#3268ff)}
+.fuel-type-list>div strong{text-align:right}
+.fuel-type-list p,.fuel-vehicle-list p{margin:0;color:#a9c2e4;font-size:10px}
+.fuel-vehicle-list>div{display:flex;justify-content:space-between;align-items:center;padding:7px 8px;border-radius:9px;background:rgba(4,25,64,.22)}
+.fuel-vehicle-list span{display:flex;flex-direction:column;gap:3px;font-size:10px}
+.fuel-vehicle-list small{color:#91afd8;font-size:9px}
+.fuel-vehicle-list strong{font-size:11px}
+.fuel-record-list{border:1px solid rgba(109,171,255,.18);border-radius:12px;overflow:hidden}
+.fuel-record-row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(120px,1fr) minmax(100px,.8fr) minmax(70px,.6fr) minmax(150px,1fr);gap:8px;align-items:center;padding:8px 10px;border-top:1px solid rgba(109,171,255,.12);font-size:10px}
+.fuel-record-head{border-top:0;color:#9fbbe2;font-size:9px;background:rgba(78,119,180,.12)}
+.fuel-record-row>span:first-child{display:flex;flex-direction:column;gap:3px}
+.fuel-record-row small{color:#91afd8;font-size:9px}
+.workflow-readiness-card{margin:0 0 20px;padding:20px}
+.workflow-readiness-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}
+.workflow-readiness-heading h2{display:flex;align-items:center;gap:9px;margin:0 0 5px;font-size:17px}
+.workflow-readiness-heading h2 svg{color:#25baff}
+.workflow-readiness-heading p{margin:0;color:#9fbbe2;font-size:11px}
+.workflow-readiness-state{padding:7px 10px;border:1px solid rgba(255,176,39,.38);border-radius:20px;color:#ffd16b;background:rgba(255,166,0,.10);font-size:10px}
+.workflow-readiness-state.complete{border-color:rgba(20,220,135,.38);color:#78ecb1;background:rgba(0,190,105,.10)}
+.workflow-readiness-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.workflow-readiness-grid article{display:flex;flex-direction:column;gap:6px;padding:11px;border:1px solid rgba(109,171,255,.22);border-radius:11px;background:rgba(4,25,64,.22)}
+.workflow-readiness-grid span{color:#a9c2e4;font-size:10px}
+.workflow-readiness-grid strong{font-size:12px}
+@media(max-width:1150px){
+
+  .delivery-monitor-row{grid-template-columns:minmax(160px,1fr) minmax(90px,.7fr) minmax(140px,1fr) auto}
+  .delivery-monitor-location{display:none}
+  .fleet-performance-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fuel-monitoring-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fuel-monitoring-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workflow-readiness-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .delivery-monitor-heading{flex-direction:column}
+  .delivery-monitor-links{flex-wrap:wrap}
+  .delivery-status-counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .delivery-monitor-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .delivery-monitor-eta{grid-column:1}
+  .delivery-monitor-row>.shipment-status{grid-column:2;grid-row:1}
+  .delivery-eta-state{grid-column:1/-1}
+  .fleet-performance-metrics{grid-template-columns:1fr}
+  .fleet-performance-table-wrap{overflow-x:auto}
+  .fleet-performance-table{min-width:680px}
+  .fuel-monitoring-heading{flex-direction:column}
+  .fuel-monitoring-form,.fuel-monitoring-metrics,.fuel-monitoring-grid{grid-template-columns:1fr}
+  .fuel-form-error{grid-column:auto}
+  .fuel-record-list{overflow-x:auto}
+  .fuel-record-row{min-width:620px}
+  .workflow-readiness-heading{flex-direction:column}
+  .workflow-readiness-grid{grid-template-columns:1fr}
+}
+
+.maintenance-panel{margin-bottom:20px}
+.maintenance-panel .delivery-status-counts{margin-bottom:0}
+.maintenance-panel .card-heading{flex-wrap:wrap;gap:10px}
+.maintenance-panel .card-heading a{display:inline-flex;align-items:center;gap:6px;color:#64dfff;text-decoration:none;font-size:14px}
+.maintenance-panel .card-heading a:hover{text-decoration:underline}
