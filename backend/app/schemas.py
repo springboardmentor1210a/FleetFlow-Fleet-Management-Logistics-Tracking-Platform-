@@ -70,6 +70,18 @@ class UserRead(BaseModel):
     created_at: datetime
 
 
+class ProfileUpdate(BaseModel):
+    full_name: str = Field(min_length=1, max_length=100)
+
+    @field_validator("full_name")
+    @classmethod
+    def trim_name(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Enter your full name.")
+        return value
+
+
 class NotificationRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -128,6 +140,47 @@ class DriverRead(BaseModel):
     license_expiry: date
     current_status: DriverStatus
     created_at: datetime
+
+
+class AttendanceRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    attendance_id: int
+    driver_id: int
+    attendance_date: date
+    check_in_at: datetime
+    check_out_at: datetime | None
+    status: Literal["checked_in", "checked_out"]
+
+
+class AssignedVehicleRead(BaseModel):
+    vehicle_id: int
+    registration_no: str
+    vehicle_type: str
+
+
+class DriverPerformance(BaseModel):
+    total_trips: int
+    completed_trips: int
+    active_trips: int
+    measured_completions: int
+    on_time_percentage: float | None
+
+
+class DriverActivityRead(BaseModel):
+    kind: Literal["check_in", "check_out", "assignment", "shipment"]
+    description: str
+    at: datetime
+
+
+class DriverOverview(BaseModel):
+    driver: DriverRead
+    assigned_vehicle: AssignedVehicleRead | None
+    today: AttendanceRead | None
+    open_attendance: AttendanceRead | None
+    attendance_records: list[AttendanceRead]
+    performance: DriverPerformance
+    activity_logs: list[DriverActivityRead]
 
 
 class ShipmentCreate(BaseModel):

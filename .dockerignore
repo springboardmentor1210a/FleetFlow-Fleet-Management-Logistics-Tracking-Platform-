@@ -1,0 +1,14 @@
+.git
+.codex*
+**/.env
+**/.env.*
+**/.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/celerybeat-schedule*
+deliverables
+docs
+tools

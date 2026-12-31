@@ -5,6 +5,9 @@ import TripScheduling from './TripScheduling.jsx';
 import Maintenance from './Maintenance.jsx';
 import Analytics from './Analytics.jsx';
 import OperationsDashboard from './OperationsDashboard.jsx';
+import ProfileSettings from './ProfileSettings.jsx';
+import DriverWorkspace, { FleetDriverReports } from './DriverWorkspace.jsx';
+import AdminWorkspace from './AdminWorkspace.jsx';
 
 const API_URL = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000';
 const NAV_ITEMS = [
@@ -12,13 +15,23 @@ const NAV_ITEMS = [
   ['drivers', 'Drivers', '♙'], ['shipments', 'Trips & Shipments', '⇄'],
   ['trip-scheduling', 'Trip Scheduling', '◷'], ['routes', 'Route Planning', '↗'],
   ['maintenance', 'Maintenance', '⚙'], ['analytics', 'Analytics & Reports', '▤'],
+  ['assigned-trips', 'Assigned Trips', '⇄'], ['attendance', 'Attendance', '◷'],
+  ['performance', 'Performance & Activity', '▤'],
   ['notifications', 'Notification Activity', '♧'],
+  ['profile', 'Profile & Settings', '◉'],
+];
+const ADMIN_NAV_ITEMS = [
+  ['dashboard', 'Admin Dashboard', '▦'], ['admin-fleet', 'Fleet Monitoring', '▣'],
+  ['admin-drivers', 'Driver Performance Reports', '♙'], ['admin-analytics', 'Operational Analytics', '▤'],
+  ['admin-shipments', 'Shipment Monitoring', '⇄'], ['admin-maintenance', 'Maintenance Analysis', '⚙'],
+  ['admin-system', 'System Monitoring', '◷'], ['admin-users', 'User Management', '♧'],
+  ['profile', 'Profile & Settings', '◉'],
 ];
 const ROLE_PAGES = {
   administrator: ['dashboard', 'notifications'], admin: ['dashboard', 'notifications'],
-  fleet_manager: NAV_ITEMS.map(([page]) => page),
+  fleet_manager: NAV_ITEMS.map(([page]) => page).filter((page) => !['assigned-trips', 'attendance', 'performance', 'profile'].includes(page)),
   dispatcher: ['dashboard', 'shipments', 'trip-scheduling', 'routes', 'notifications'],
-  driver: ['dashboard', 'notifications'],
+  driver: ['dashboard', 'assigned-trips', 'attendance', 'performance', 'notifications'],
 };
 
 export default function App() {
@@ -196,7 +209,10 @@ export default function App() {
     );
   }
 
-  const visiblePages = ROLE_PAGES[currentUser?.role] || [];
+  const isAdministrator = ['administrator', 'admin'].includes(currentUser?.role);
+  const navigation = isAdministrator ? ADMIN_NAV_ITEMS : NAV_ITEMS;
+  const visiblePages = isAdministrator ? ADMIN_NAV_ITEMS.map(([page]) => page)
+    : [...(ROLE_PAGES[currentUser?.role] || []), 'profile'];
 
   const vehicleRegistrationForm = showVehicleForm && <form className="vehicle-form" onSubmit={handleVehicleSubmit}>
     <label>Registration number<input name="registration_no" required maxLength="20" placeholder="e.g. KA01AB1234" /></label>
@@ -225,7 +241,7 @@ export default function App() {
         <div className="brand"><span className="brand-mark">F</span><span>FleetFlow</span></div>
         <p className="nav-label">WORKSPACE</p>
         <nav aria-label="Main navigation">
-          {NAV_ITEMS.filter(([page]) => visiblePages.includes(page)).map(([page, label, icon]) =>
+          {visiblePages.map((page) => navigation.find(([id]) => id === page)).filter(Boolean).map(([page, label, icon]) =>
             <button key={page} className={`nav-item ${activePage === page ? 'active' : ''}`} aria-current={activePage === page ? 'page' : undefined} onClick={() => setActivePage(page)}>
               <span className="nav-icon" aria-hidden="true">{icon}</span> <span className="nav-text">{page === 'dashboard' && currentUser?.role === 'driver' ? 'Driver Dashboard' : label}</span>
             </button>)}
@@ -235,11 +251,14 @@ export default function App() {
 
       <main className="main-content" id={activePage}>
         <header className="topbar">
-          <div><p className="eyebrow">FLEET OPERATIONS</p><h1>{activePage === 'dashboard' && currentUser?.role === 'driver' ? 'Driver Dashboard' : activePage === 'drivers' ? 'Driver Management' : NAV_ITEMS.find(([page]) => page === activePage)?.[1]}</h1></div>
-          <div className="user-chip"><span className="avatar">{currentUser?.full_name?.slice(0, 1) || 'F'}</span><span>{currentUser?.full_name || 'FleetFlow user'}</span><button className="text-button" onClick={() => { setAccessToken(''); setCurrentUser(null); setActivePage('dashboard'); setTripDraft(null); }}>Sign out</button></div>
+          <div><p className="eyebrow">FLEET OPERATIONS</p><h1>{activePage === 'dashboard' && currentUser?.role === 'driver' ? 'Driver Dashboard' : activePage === 'drivers' ? 'Driver Management' : navigation.find(([page]) => page === activePage)?.[1]}</h1></div>
+          <div className="user-chip"><button type="button" className="profile-badge" aria-label="Open Profile & Settings" onClick={() => setActivePage('profile')}><span className="avatar">{currentUser?.full_name?.slice(0, 1) || 'F'}</span><span>{currentUser?.full_name || 'FleetFlow user'}</span></button><button className="text-button" onClick={() => { setAccessToken(''); setCurrentUser(null); setActivePage('dashboard'); setTripDraft(null); }}>Sign out</button></div>
         </header>
 
-        {(activePage === 'dashboard' || activePage === 'notifications') && <OperationsDashboard
+        {currentUser?.role === 'driver' && ['dashboard', 'attendance', 'performance'].includes(activePage) && <DriverWorkspace
+          apiUrl={API_URL} accessToken={accessToken} view={activePage} />}
+        {isAdministrator && activePage !== 'profile' && <AdminWorkspace key={activePage} apiUrl={API_URL} accessToken={accessToken} view={activePage} onNavigate={setActivePage} tabs={ADMIN_NAV_ITEMS} />}
+        {!isAdministrator && ((activePage === 'dashboard' && currentUser?.role !== 'driver') || activePage === 'notifications' || activePage === 'assigned-trips') && <OperationsDashboard
           apiUrl={API_URL} accessToken={accessToken} role={currentUser?.role} apiState={apiState}
           view={activePage} onNavigate={setActivePage}
         />}
@@ -271,11 +290,15 @@ export default function App() {
           </tbody></table></div>}
           <p className="table-count">Showing {filteredDrivers.length} of {drivers.length} drivers</p>
         </section>}
+        {activePage === 'drivers' && currentUser?.role === 'fleet_manager' &&
+          <FleetDriverReports apiUrl={API_URL} accessToken={accessToken} />}
         {activePage === 'shipments' && <ShipmentTracking apiUrl={API_URL} accessToken={accessToken} userRole={currentUser?.role} />}
         {activePage === 'trip-scheduling' && <TripScheduling apiUrl={API_URL} accessToken={accessToken} tripDraft={tripDraft} onTripDraftConsumed={() => setTripDraft(null)} />}
         {activePage === 'routes' && <RoutePlanning apiUrl={API_URL} accessToken={accessToken} onScheduleTrip={(draft) => { setTripDraft(draft); setActivePage('trip-scheduling'); }} />}
         {activePage === 'maintenance' && <Maintenance apiUrl={API_URL} accessToken={accessToken} vehicles={vehicles} onVehiclesChanged={loadVehicles} />}
         {activePage === 'analytics' && <Analytics apiUrl={API_URL} accessToken={accessToken} vehicles={vehicles} />}
+        {activePage === 'profile' && <ProfileSettings apiUrl={API_URL} accessToken={accessToken}
+          user={currentUser} onProfileUpdated={setCurrentUser} />}
         <footer className="page-footer"><span>FleetFlow Fleet Management Platform</span><span>Backend connection: {apiState}</span></footer>
       </main>
     </div>

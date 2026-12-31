@@ -1,0 +1,7 @@
+.admin-workspace .admin-section{margin-top:24px;min-width:0}
+.admin-workspace .admin-section h3{margin:0 0 12px}
+.admin-workspace .admin-breakdowns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px}
+.admin-workspace .admin-status{display:inline-block;border-radius:20px;background:#e8f1f2;color:#245e65;padding:4px 9px;font-size:12px;white-space:nowrap}
+.admin-workspace .admin-metrics strong{text-transform:none}
+.admin-workspace .table-wrap{max-width:100%;overflow-x:auto}
+.admin-workspace .fleet-table td{overflow-wrap:anywhere}

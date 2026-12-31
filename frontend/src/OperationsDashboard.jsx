@@ -63,6 +63,13 @@ export default function OperationsDashboard({ apiUrl, accessToken, role, apiStat
     }
   }
   useEffect(() => { refresh(); }, [apiUrl, accessToken, role, view]);
+  useEffect(() => {
+    if (role !== 'driver' || view !== 'assigned-trips') return undefined;
+    const timer = window.setInterval(() => {
+      request('/api/trips').then(setTrips).catch(() => {});
+    }, 20000);
+    return () => window.clearInterval(timer);
+  }, [apiUrl, accessToken, role, view]);
 
   async function updateStatus(trip, status) {
     setBusy(String(trip.trip_id));
@@ -96,7 +103,7 @@ export default function OperationsDashboard({ apiUrl, accessToken, role, apiStat
 
   const heading = view === 'notifications' ? 'Notification activity' : {
     administrator: 'Platform overview', fleet_manager: 'Fleet operations',
-    dispatcher: 'Dispatch overview', driver: 'Assigned work',
+    dispatcher: 'Dispatch overview', driver: 'Assigned trips & live status updates',
   }[normalizedRole];
   const visibleNotifications = notifications.filter((item) => filter === 'all' || item.audience === filter);
   const metrics = normalizedRole === 'administrator'

@@ -1,0 +1,19 @@
+FROM node:22-alpine AS frontend
+WORKDIR /web
+COPY frontend/package*.json ./
+RUN npm ci
+COPY frontend/index.html frontend/vite.config.js ./
+COPY frontend/src ./src
+ENV VITE_API_URL=""
+RUN npm run build
+
+FROM python:3.12-slim
+WORKDIR /app
+COPY backend/requirements.txt ./requirements.txt
+COPY backend/vendor ./vendor
+RUN pip install --no-cache-dir --no-deps ./vendor/pwdlib-0.4.2-py3-none-any.whl && pip install --no-cache-dir -r requirements.txt
+COPY backend/app ./app
+COPY backend/migrations ./migrations
+COPY backend/alembic.ini backend/render_start.py backend/render_demo.py ./
+COPY --from=frontend /web/dist ./web
+CMD ["python", "render_start.py", "web"]

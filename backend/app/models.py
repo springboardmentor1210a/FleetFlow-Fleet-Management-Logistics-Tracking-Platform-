@@ -3,7 +3,7 @@
 from datetime import date, datetime
 from decimal import Decimal
 
-from sqlalchemy import Boolean, CheckConstraint, Date, DateTime, Float, ForeignKey, Numeric, String, func
+from sqlalchemy import Boolean, CheckConstraint, Date, DateTime, Float, ForeignKey, Numeric, String, UniqueConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .database import Base
@@ -81,6 +81,23 @@ class Driver(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
+
+
+class DriverAttendance(Base):
+    """One attendance session per driver and local calendar day."""
+
+    __tablename__ = "driver_attendance"
+    __table_args__ = (
+        CheckConstraint("status IN ('checked_in', 'checked_out')", name="valid_status"),
+        UniqueConstraint("driver_id", "attendance_date"),
+    )
+
+    attendance_id: Mapped[int] = mapped_column(primary_key=True)
+    driver_id: Mapped[int] = mapped_column(ForeignKey("drivers.driver_id", ondelete="CASCADE"), nullable=False, index=True)
+    attendance_date: Mapped[date] = mapped_column(Date, nullable=False)
+    check_in_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    check_out_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    status: Mapped[str] = mapped_column(String(20), nullable=False, default="checked_in")
 
 
 class Shipment(Base):

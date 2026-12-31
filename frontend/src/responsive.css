@@ -29,6 +29,7 @@ select:focus-visible {
     padding: 9px 11px;
     white-space: nowrap;
   }
+  .sidebar .nav-item .nav-text { display: inline; }
   .main-content { width: 100%; padding: 0 20px; }
   .topbar { min-height: 72px; height: auto; padding: 12px 0; gap: 12px; }
   .user-chip { flex-wrap: wrap; justify-content: flex-end; }

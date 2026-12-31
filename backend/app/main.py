@@ -12,12 +12,15 @@ from starlette.websockets import WebSocketDisconnect
 
 from .auth import create_access_token, password_hasher, require_roles, user_from_access_token
 from .database import engine, get_db
+from .driver_workspace import attendance_action, driver_summaries
 from .models import BackgroundJobRun, DeliveryNotification, Driver, FuelRecord, MaintenanceRecord, OperationalAlert, Shipment, ShipmentLocation, ShipmentStatusEvent, Trip, User, Vehicle
 from .route_optimizer import optimize_demo_routes
 from .realtime import shipment_connections
 from .tasks import refresh_delivery_notifications, refresh_maintenance_alerts
 from .schemas import (
+    AttendanceRead,
     DriverCreate,
+    DriverOverview,
     DriverRead,
     FuelRecordCreate,
     FuelRecordRead,
@@ -25,6 +28,7 @@ from .schemas import (
     MaintenanceRead,
     MaintenanceStatusUpdate,
     NotificationRead,
+    ProfileUpdate,
     OperationalAlertRead,
     LoginRequest,
     RouteOptimizeRequest,
@@ -262,9 +266,61 @@ def current_user(user: User = Depends(require_roles(
     return user
 
 
+@app.patch("/api/profile", response_model=UserRead, tags=["profile"])
+def update_profile(
+    payload: ProfileUpdate,
+    db: Session = Depends(get_db),
+    user: User = Depends(current_user),
+):
+    """Update the signed-in user's display name."""
+    user.full_name = payload.full_name
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    return user
+
+
 def _driver_for_user(db: Session, user: User) -> Driver | None:
     """Match a driver account to its profile using the shared email address."""
     return db.scalar(select(Driver).where(func.lower(Driver.email) == user.email.lower()))
+
+
+def _signed_in_driver(db: Session, user: User) -> Driver:
+    driver = _driver_for_user(db, user)
+    if driver is None:
+        raise HTTPException(status_code=404, detail="No driver profile matches this account email.")
+    return driver
+
+
+@app.post("/api/drivers/me/check-in", response_model=AttendanceRead, tags=["driver workspace"])
+def driver_check_in(
+    db: Session = Depends(get_db), user: User = Depends(require_roles("driver")),
+):
+    driver = _signed_in_driver(db, user)
+    return attendance_action(db, driver.driver_id, "check_in")
+
+
+@app.post("/api/drivers/me/check-out", response_model=AttendanceRead, tags=["driver workspace"])
+def driver_check_out(
+    db: Session = Depends(get_db), user: User = Depends(require_roles("driver")),
+):
+    driver = _signed_in_driver(db, user)
+    return attendance_action(db, driver.driver_id, "check_out")
+
+
+@app.get("/api/drivers/me/overview", response_model=DriverOverview, tags=["driver workspace"])
+def driver_overview(
+    db: Session = Depends(get_db), user: User = Depends(require_roles("driver")),
+):
+    return driver_summaries(db, [_signed_in_driver(db, user)])[0]
+
+
+@app.get("/api/drivers/attendance", response_model=list[DriverOverview], tags=["driver workspace"])
+def fleet_driver_attendance(
+    db: Session = Depends(get_db), _user: User = Depends(require_roles("fleet_manager", "administrator")),
+):
+    drivers = db.scalars(select(Driver).order_by(Driver.full_name, Driver.driver_id)).all()
+    return driver_summaries(db, drivers)
 
 
 @app.get("/api/users", response_model=list[UserRead], tags=["users"])

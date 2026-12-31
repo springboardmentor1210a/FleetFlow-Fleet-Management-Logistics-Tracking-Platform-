@@ -1,0 +1,16 @@
+.driver-workspace { display: grid; gap: 16px; margin-top: 28px; }
+.workspace-title h2, .workspace-card h2, .workspace-card h3 { color: #18324b; margin: 0; }
+.workspace-title p, .workspace-caption { color: #647789; font-size: 12px; margin: 6px 0; }
+.workspace-card { background: #fff; border: 1px solid #e0e7ec; border-radius: 11px; padding: 20px; min-width: 0; }
+.workspace-card h3 { font-size: 17px; margin-bottom: 12px; }
+.workspace-card h4 { color: #20384d; font-size: 14px; margin: 18px 0 10px; }
+.workspace-details { display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap: 16px; margin: 0; }
+.workspace-details dt, .workspace-activity time { color: #647789; font-size: 12px; }
+.workspace-details dd { color: #20384d; font-size: 14px; font-weight: 600; margin: 5px 0 0; overflow-wrap: anywhere; }
+.workspace-card .operations-links { margin-top: 12px; }
+.workspace-activity { padding: 0; list-style: none; margin: 0; }
+.workspace-activity li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 11px 0; border-top: 1px solid #e6ebef; font-size: 13px; color: #30465a; }
+.driver-reports { margin-top: 18px; }
+.report-select { display: grid; gap: 6px; max-width: 320px; margin: 16px 0; font-size: 12px; color: #506172; }
+.report-select select { padding: 9px; border: 1px solid #dce4ea; border-radius: 6px; background: white; }
+.workspace-card button:disabled { opacity: .55; cursor: not-allowed; }
