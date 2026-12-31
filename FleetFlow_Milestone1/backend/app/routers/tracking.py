@@ -5,9 +5,8 @@ from sqlalchemy.orm import Session
 from starlette.websockets import WebSocketDisconnect
 
 from app.database import get_db
-from app.models import User
 from app.realtime import tracking_connections
-from app.security import decode_access_token
+from app.security import token_user
 
 router = APIRouter(prefix="/api", tags=["Tracking"])
 
@@ -26,8 +25,7 @@ async def tracking_updates(websocket: WebSocket, db: Session = Depends(get_db)):
         return
 
     token = auth_message.get("token")
-    username = decode_access_token(token) if isinstance(token, str) else None
-    user = db.query(User).filter(User.username == username, User.is_active.is_(True)).first() if username else None
+    user = token_user(db, token) if isinstance(token, str) else None
     if not user:
         db.close()
         await websocket.close(code=4401, reason="Invalid or expired token")
@@ -40,7 +38,18 @@ async def tracking_updates(websocket: WebSocket, db: Session = Depends(get_db)):
     try:
         await websocket.send_json({"type": "connected"})
         while True:
-            message = await websocket.receive_json()
+            if user_role == "Dispatcher":
+                try:
+                    message = await asyncio.wait_for(websocket.receive_json(), timeout=30)
+                except asyncio.TimeoutError:
+                    message = None
+                valid = token_user(db, token) is not None
+                db.close()
+                if not valid:
+                    await websocket.close(code=4401, reason="Session ended")
+                    return
+            else:
+                message = await websocket.receive_json()
             if isinstance(message, dict) and message.get("type") == "ping":
                 await websocket.send_json({"type": "pong"})
     except (WebSocketDisconnect, ValueError, OSError, RuntimeError):

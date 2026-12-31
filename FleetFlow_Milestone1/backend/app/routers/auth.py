@@ -8,6 +8,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 import re
 from app.database import get_db
+from app.identities import check_identity
 from app.dependencies import get_current_user, require_roles
 from app.models import AccountRegistration, NotificationPreference, User, UserRole
 from app.schemas import (
@@ -49,7 +50,23 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Incorrect username or password")
     if payload.expected_role is not None and user.role != payload.expected_role:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="This account does not belong to the selected sign-in portal")
-    return {"access_token": create_access_token(user.username), "token_type": "bearer", "user": user}
+    if user.must_change_password:
+        if not payload.new_password:
+            raise HTTPException(403, "Initial password change required")
+        new = payload.new_password
+        if len(new.strip()) < 8 or len(new.encode()) > 72 or "\x00" in new or new == payload.password:
+            raise HTTPException(422, "Choose a different password of at least 8 characters and at most 72 bytes")
+        changed = db.query(User).filter_by(
+            id=user.id, username=user.username, is_active=True, must_change_password=True,
+            hashed_password=user.hashed_password, session_version=user.session_version,
+        ).update({User.hashed_password: hash_password(new), User.must_change_password: False,
+                  User.session_version: User.session_version + 1}, synchronize_session=False)
+        if not changed:
+            db.rollback()
+            raise HTTPException(409, "Account changed. Sign in again.")
+        db.commit()
+        db.refresh(user)
+    return {"access_token": create_access_token(user.username, user.id, user.session_version), "token_type": "bearer", "user": user}
 
 @router.get("/me", response_model=UserOut)
 def me(user: User = Depends(get_current_user)):
@@ -93,6 +110,7 @@ def _submit_registration(payload: FleetManagerRegistrationCreate | DriverRegistr
     if pending:
         raise HTTPException(status_code=409, detail="A registration request with this username or email is already pending")
 
+    check_identity(db, username, email, legacy=True)
     details = {}
     if isinstance(payload, DriverRegistrationCreate):
         number = payload.license_number.strip().upper()
@@ -144,7 +162,7 @@ def fleet_manager_registration_status(
         user = db.query(User).filter(User.id == registration.user_id, User.is_active.is_(True)).first()
         if user:
             result.update({
-                "access_token": create_access_token(user.username),
+                "access_token": create_access_token(user.username, user.id, user.session_version),
                 "user": UserOut.model_validate(user).model_dump(mode="json"),
             })
         else:
@@ -192,6 +210,7 @@ def approve_fleet_manager_registration(
         raise HTTPException(status_code=409, detail="Username or email is already in use; reject this request and ask the applicant to register again")
     if registration.requested_role == UserRole.driver.value:
         check_license(db, registration.license_number, registration.license_expiry)
+    check_identity(db, registration.username, registration.email, legacy=True)
     account = User(
         username=registration.username,
         full_name=registration.full_name,

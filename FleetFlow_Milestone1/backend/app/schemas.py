@@ -7,6 +7,7 @@ class LoginRequest(BaseModel):
     username: str = Field(min_length=2, max_length=50)
     password: str = Field(min_length=1, max_length=128)
     expected_role: UserRole | None = None
+    new_password: str | None = None
 
 class ChangePasswordRequest(BaseModel):
     current_password: str = Field(min_length=1, max_length=128)

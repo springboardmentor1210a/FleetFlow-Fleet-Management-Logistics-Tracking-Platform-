@@ -5,6 +5,7 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import Dashboard from './pages/Dashboard'
 import Vehicles from './pages/Vehicles'
+import Dispatchers from './pages/Dispatchers'
 import Drivers from './pages/Drivers'
 import Shipments from './pages/Shipments'
 import Assignments from './pages/Assignments'
@@ -34,11 +35,13 @@ export default function App(){
     <Route path="/login" element={<Login/>}/>
     <Route path="/login/:roleSlug" element={<Login/>}/>
     <Route path="/register" element={<Register key="manager"/>}/>
+    <Route path="/register/dispatcher" element={<Register key="dispatcher" dispatcher/>}/>
     <Route path="/register/driver" element={<Register key="driver" driver/>}/>
     <Route path="/" element={<HomeRedirect/>}/>
     <Route element={<Protected><AppShell/></Protected>}>
       <Route path="/dashboard" element={<RoleProtected roles={routeRoles['/dashboard']}><Dashboard/></RoleProtected>}/>
       <Route path="/vehicles" element={<RoleProtected roles={routeRoles['/vehicles']}><Vehicles/></RoleProtected>}/>
+      <Route path="/dispatchers" element={<RoleProtected roles={routeRoles['/dispatchers']}><Dispatchers/></RoleProtected>}/>
       <Route path="/drivers" element={<RoleProtected roles={routeRoles['/drivers']}><Drivers/></RoleProtected>}/>
       <Route path="/shipments" element={<RoleProtected roles={routeRoles['/shipments']}><Shipments/></RoleProtected>}/>
       <Route path="/assignments" element={<RoleProtected roles={routeRoles['/assignments']}><Assignments/></RoleProtected>}/>

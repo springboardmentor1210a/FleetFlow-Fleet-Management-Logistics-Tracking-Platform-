@@ -21,8 +21,8 @@ export function AuthProvider({ children }) {
       .finally(() => setLoading(false))
   }, [])
 
-  const login = async (username, password, remember = true, expectedRole) => {
-    const { data } = await api.post('/auth/login', { username, password, expected_role: expectedRole })
+  const login = async (username, password, remember = true, expectedRole, newPassword) => {
+    const { data } = await api.post('/auth/login', { username, password, expected_role: expectedRole, new_password: newPassword })
     if (remember) { localStorage.setItem('fleetflow_token', data.access_token); sessionStorage.removeItem('fleetflow_token') }
     else { sessionStorage.setItem('fleetflow_token', data.access_token); localStorage.removeItem('fleetflow_token') }
     setUser(data.user)

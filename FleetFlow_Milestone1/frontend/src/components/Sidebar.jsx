@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { LayoutDashboard, Truck, Users, Package, MapPinned, ClipboardList, Wrench, ChartNoAxesCombined, Settings, LogOut, Workflow, Clock3, Bell } from 'lucide-react'
+import { Headset, LayoutDashboard, Truck, Users, Package, MapPinned, ClipboardList, Wrench, ChartNoAxesCombined, Settings, LogOut, Workflow, Clock3, Bell } from 'lucide-react'
 import TruckMark from './TruckMark'
 import { useAuth } from '../context/AuthContext'
 import { routeRoles } from '../auth/roles'
@@ -7,6 +7,7 @@ import { routeRoles } from '../auth/roles'
 const items = [
   { to: '/dashboard', label: 'Dashboard', Icon: LayoutDashboard, roles: routeRoles['/dashboard'] },
   { to: '/vehicles', label: 'Vehicles', Icon: Truck, roles: routeRoles['/vehicles'] },
+  { to: '/dispatchers', label: 'Dispatcher Management', Icon: Headset, roles: routeRoles['/dispatchers'] },
   { to: '/drivers', label: 'Drivers', Icon: Users, roles: routeRoles['/drivers'] },
   { to: '/shipments', label: 'Shipments', driverLabel: 'My Deliveries', Icon: Package, roles: routeRoles['/shipments'] },
   { to: '/assignments', label: 'Assignments', Icon: ClipboardList, roles: routeRoles['/assignments'] },

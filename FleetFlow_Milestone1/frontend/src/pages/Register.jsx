@@ -17,12 +17,12 @@ function readSavedRegistration(storageKey) {
   }
 }
 
-export default function Register({ driver = false }) {
-  const storageKey = driver ? 'fleetflow_driver_registration' : 'fleetflow_registration'
-  const reviewer = driver ? 'fleet manager' : 'administrator'
+export default function Register({ driver = false, dispatcher = false }) {
+  const storageKey = dispatcher ? 'fleetflow_dispatcher_registration' : driver ? 'fleetflow_driver_registration' : 'fleetflow_registration'
+  const reviewer = driver || dispatcher ? 'fleet manager' : 'administrator'
   const pending = `Your request is pending ${reviewer} approval. This page will sign you in once approved.`
   const [form, setForm] = useState({ username: '', full_name: '', email: '', phone_number: '', password: '', confirm_password: '' })
-  const [request, setRequest] = useState(() => readSavedRegistration(storageKey))
+  const [request, setRequest] = useState(() => dispatcher ? null : readSavedRegistration(storageKey))
   const [message, setMessage] = useState('')
   const [decision, setDecision] = useState('')
   const [error, setError] = useState('')
@@ -95,6 +95,12 @@ export default function Register({ driver = false }) {
     }
     setBusy(true)
     try {
+      if (dispatcher) {
+        const { data } = await api.post('/auth/register/dispatcher', form)
+        setForm({ username: '', full_name: '', email: '', phone_number: '', password: '', confirm_password: '' })
+        setMessage(data.message)
+        return
+      }
       const { data } = await api.post(driver ? '/auth/register/driver' : '/auth/register', {
         ...(driver && {
           license_number: form.license_number.trim(),
@@ -139,10 +145,13 @@ export default function Register({ driver = false }) {
       </section>
       <section className="login-form-pane">
         <div className="login-form-card register-form-card glass-panel">
-          <Link className="login-back-link" to={driver ? '/login/driver' : '/login/fleet-manager'}><ArrowLeft size={15}/> {driver ? 'Driver' : 'Fleet Manager'} login</Link>
+          <Link className="login-back-link" to={dispatcher ? '/login/dispatcher' : driver ? '/login/driver' : '/login/fleet-manager'}><ArrowLeft size={15}/> {dispatcher ? 'Dispatcher' : driver ? 'Driver' : 'Fleet Manager'} login</Link>
           <h1>Request <span>access</span></h1>
-          <p className="login-subtitle">Request a {driver ? 'Driver' : 'Fleet Manager'} account. Your {reviewer} must approve it before you can sign in.</p>
-          {request ? <div className="form-success" role="status">
+          <p className="login-subtitle">Request a {dispatcher ? 'Dispatcher' : driver ? 'Driver' : 'Fleet Manager'} account. Your {reviewer} must approve it before you can sign in.</p>
+          {dispatcher && message ? <div className="form-success" role="status">
+            <strong>{message}</strong>
+            <p><Link className="account-request-link" to="/login/dispatcher">Return to dispatcher login</Link></p>
+          </div> : request ? <div className="form-success" role="status">
             <strong>Registration submitted</strong>
             <p>{message || 'Waiting for approval…'}</p>
           </div> : decision ? <div className="form-success" role="status">
@@ -177,7 +186,7 @@ export default function Register({ driver = false }) {
             {error && <div className="form-error" role="alert">{error}</div>}
             <button className="primary-button login-submit register-submit" disabled={busy}>{busy ? 'Submitting…' : 'Submit registration request'}</button>
           </form>}
-          {!request && !decision && <div className="demo-hint">No account is created until an Administrator approves your request.</div>}
+          {!dispatcher && !request && !decision && <div className="demo-hint">No account is created until an Administrator approves your request.</div>}
         </div>
       </section>
     </div>

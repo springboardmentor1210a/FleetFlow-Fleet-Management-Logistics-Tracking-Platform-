@@ -11,6 +11,7 @@ export default function Login() {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
+  const [changeRequired, setChangeRequired] = useState(false)
   const [remember, setRemember] = useState(true)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -22,15 +23,30 @@ export default function Login() {
     if (roleSlug && !portal) navigate('/login', { replace: true })
   }, [navigate, portal, roleSlug])
 
+  useEffect(() => {
+    setChangeRequired(false)
+    setError('')
+    setPassword('')
+  }, [roleSlug])
+
   async function submit(e) {
     e.preventDefault(); setError(''); setBusy(true)
     try {
-      const signedInUser = await login(username.trim(), password, remember, portal?.role)
+      const fields = new FormData(e.currentTarget)
+      if (changeRequired && fields.get('new_password') !== fields.get('confirm')) {
+        setError('New passwords do not match.')
+        return
+      }
+      const signedInUser = await login(username.trim(), password, remember, portal?.role,
+        changeRequired ? fields.get('new_password') : undefined)
       navigate(roleHome[signedInUser.role] || '/dashboard')
     }
     catch (err) {
       const detail = err.response?.data?.detail
-      if (err.response?.status === 404) setError('Sign-in endpoint not found. Check the API URL.')
+      if (detail === 'Initial password change required') {
+        setChangeRequired(true)
+        setError('Choose a new password to complete your first sign-in.')
+      } else if (err.response?.status === 404) setError('Sign-in endpoint not found. Check the API URL.')
       else if (typeof detail === 'string') setError(detail)
       else if (err.response?.status === 422) setError('Check your username and password format.')
       else setError('The sign-in service is unavailable. Please try again.')
@@ -97,10 +113,17 @@ export default function Login() {
             <div className="input-wrap"><UserRound/><input autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} placeholder="Enter your username" required minLength={2}/></div>
             <label className="field-label">Password</label>
             <div className="input-wrap"><LockKeyhole/><input autoComplete="current-password" type={show ? 'text' : 'password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter your password" required/><button type="button" className="eye-button" onClick={()=>setShow(!show)} aria-label="Toggle password visibility">{show?<EyeOff/>:<Eye/>}</button></div>
+            {changeRequired && <>
+              <label className="field-label" htmlFor="replacement">New password</label>
+              <div className="input-wrap"><LockKeyhole/><input id="replacement" type="password" name="new_password" required minLength={8} maxLength={72} autoComplete="new-password"/></div>
+              <label className="field-label" htmlFor="repeat">Confirm new password</label>
+              <div className="input-wrap"><LockKeyhole/><input id="repeat" type="password" name="confirm" required minLength={8} maxLength={72} autoComplete="new-password"/></div>
+            </>}
             <div className="form-options"><label className="remember"><input type="checkbox" checked={remember} onChange={e=>setRemember(e.target.checked)}/> Remember me</label><button type="button" className="text-link" onClick={()=>setError('Please contact your system administrator to reset your password.')}>Forgot Password?</button></div>
             {error && <div className="form-error" role="alert">{error}</div>}
-            <button className="primary-button login-submit" disabled={busy}><LogIn size={21}/>{busy?'Signing in...':'Login'}</button>
+            <button className="primary-button login-submit" disabled={busy}><LogIn size={21}/>{busy?'Signing in...':changeRequired?'Change password and sign in':'Login'}</button>
           </form>
+          {portal.role === 'Dispatcher' && <Link className="account-request-link" to="/register/dispatcher"><UserRound size={16}/> Request Registration</Link>}
           {portal.role === 'Driver' && <Link className="account-request-link" to="/register/driver"><UserRound size={16}/> Register as a driver</Link>}
           {portal.role === 'Fleet Manager' && <Link className="account-request-link" to="/register"><UserRound size={16}/> Request a Fleet Manager account</Link>}
           {portal.role === 'Driver' && (

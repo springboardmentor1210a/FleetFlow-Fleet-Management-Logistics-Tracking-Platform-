@@ -1,6 +1,6 @@
 import enum
 from datetime import date, datetime, timezone
-from sqlalchemy import Boolean, Date, DateTime, Enum, Float, ForeignKey, Integer, JSON, String, Text, UniqueConstraint
+from sqlalchemy import CheckConstraint, Index, false, func, Boolean, Date, DateTime, Enum, Float, ForeignKey, Integer, JSON, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database import Base
 
@@ -36,6 +36,36 @@ class DriverAttendanceStatus(str, enum.Enum):
     absent = "Absent"
     on_leave = "On Leave"
 
+class DispatcherRequest(Base):
+    __tablename__ = "dispatcher_requests"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    full_name: Mapped[str] = mapped_column(String(120))
+    username: Mapped[str] = mapped_column(String(50))
+    email: Mapped[str] = mapped_column(String(255))
+    phone_number: Mapped[str] = mapped_column(String(30))
+    hashed_password: Mapped[str | None] = mapped_column(String(255))
+    status: Mapped[str] = mapped_column(String(20), default="Pending")
+    rejection_reason: Mapped[str | None] = mapped_column(String(300))
+    requested_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    reviewed_by_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), unique=True)
+    __table_args__ = (
+        CheckConstraint("status IN ('Pending','Approved','Rejected')", name="ck_dispatcher_status"),
+        Index("uq_dispatcher_pending_username", func.lower(username), unique=True,
+              postgresql_where=status == "Pending", sqlite_where=status == "Pending"),
+        Index("uq_dispatcher_pending_email", func.lower(email), unique=True,
+              postgresql_where=status == "Pending", sqlite_where=status == "Pending"),
+    )
+
+
+class DispatcherRateLimit(Base):
+    __tablename__ = "dispatcher_rate_limits"
+    client_key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    window: Mapped[int]
+    attempts: Mapped[int]
+
+
 class User(Base):
     __tablename__ = "users"
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
@@ -45,6 +75,8 @@ class User(Base):
     hashed_password: Mapped[str] = mapped_column(String(255), nullable=False)
     role: Mapped[UserRole] = mapped_column(Enum(UserRole, name="user_role"), nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    must_change_password: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
+    session_version: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     license_number: Mapped[str | None] = mapped_column(String(50), nullable=True)
     license_category: Mapped[str | None] = mapped_column(String(50), nullable=True)
     license_expiry: Mapped[date | None] = mapped_column(Date, nullable=True)

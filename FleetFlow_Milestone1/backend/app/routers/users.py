@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.database import get_db
+from app.identities import check_identity
 from app.dependencies import require_roles
 from app.models import DriverAttendance, NotificationPreference, Shipment, ShipmentStatus, User, UserRole, Vehicle
 from app.schemas import DriverCreate, DriverUpdate, FleetManagerCreate
@@ -105,6 +106,7 @@ def create_fleet_manager(
         (User.username == username) | (User.email.ilike(email))
     ).first():
         raise HTTPException(status_code=409, detail="Username or email already exists")
+    check_identity(db, username, email, legacy=True)
     manager = User(
         username=username,
         full_name=full_name,
@@ -144,6 +146,7 @@ def create_driver(
     ).first():
         raise HTTPException(status_code=409, detail="Username or email already exists")
 
+    check_identity(db, payload.username, str(payload.email), legacy=True)
     driver = User(
         username=payload.username,
         full_name=payload.full_name,
@@ -198,6 +201,8 @@ def update_driver(
     if "full_name" in changes and changes["full_name"] is None:
         raise HTTPException(status_code=422, detail="Full name cannot be empty")
 
+    if "username" in changes or "email" in changes:
+        check_identity(db, changes.get("username", driver.username), str(changes.get("email", driver.email)), legacy=True)
     password = changes.pop("password", None)
     assigned_vehicle_id = changes.pop("assigned_vehicle_id", None)
     assigned_vehicle_was_requested = "assigned_vehicle_id" in payload.model_fields_set

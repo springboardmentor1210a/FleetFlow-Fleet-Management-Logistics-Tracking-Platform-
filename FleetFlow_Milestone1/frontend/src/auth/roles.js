@@ -41,6 +41,7 @@ export const roleHome = {
 export const routeRoles = {
   '/dashboard': rolePortals.map(portal => portal.role),
   '/vehicles': ['Administrator', 'Fleet Manager', 'Dispatcher'],
+  '/dispatchers': ['Administrator', 'Fleet Manager'],
   '/drivers': ['Administrator', 'Fleet Manager'],
   '/shipments': rolePortals.map(portal => portal.role),
   '/assignments': ['Administrator', 'Fleet Manager', 'Dispatcher'],

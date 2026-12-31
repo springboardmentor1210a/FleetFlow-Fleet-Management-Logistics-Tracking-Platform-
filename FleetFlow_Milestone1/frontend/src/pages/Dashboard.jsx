@@ -194,6 +194,10 @@ function FleetDashboard() {
   return <div className="page-content">
     <Topbar title={isAdmin ? 'Admin Dashboard' : isDispatcher ? 'Logistics Dashboard' : 'Fleet Dashboard'} subtitle={isAdmin ? 'Fleet, driver, shipment, maintenance, and system analytics.' : isDispatcher ? 'Monitor active shipments, delivery progress, routes, and ETAs.' : 'Monitor vehicle availability, utilization, fuel, and maintenance.'}/>
     {error && <div className="notice error" role="alert">{error}</div>}
+    {(isAdmin || user?.role === 'Fleet Manager') && <div className="dispatch-shortcuts">
+      <Link to="/dispatchers">Dispatcher Management</Link>
+      <Link className="primary-button" to="/dispatchers?create=1">Create Dispatcher</Link>
+    </div>}
     <section className="stats-grid">
       {stats.map(({ label, value, detail, Icon, color }) => (
         <article className="stat-card glass-panel" key={label}>
